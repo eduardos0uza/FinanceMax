@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatórios Financeiros - FinançasPro</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Estilos específicos para a página de relatórios */
+        .reports-page {
+            padding: 40px 0;
+        }
+        
+        .reports-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .report-filters {
+            background-color: var(--background-white);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .filter-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 0;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+        
+        .form-input,
+        .form-select {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 1rem;
+            background-color: var(--background-white);
+        }
+        
+        .filter-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 20px;
+            gap: 10px;
+        }
+        
+        .reports-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .report-card {
+            background-color: var(--background-white);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        
+        .report-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .report-title {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: var(--text-color);
+            margin: 0;
+        }
+        
+        .report-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .report-action-btn {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 5px;
+            border-radius: 5px;
+            transition: var(--transition);
+        }
+        
+        .report-action-btn:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+            color: var(--primary-color);
+        }
+        
+        .report-body {
+            padding: 20px;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .chart-container {
+            flex: 1;
+            position: relative;
+            min-height: 250px;
+        }
+        
+        .report-summary {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .summary-label {
+            color: var(--text-light);
+        }
+        
+        .summary-value {
+            font-weight: 500;
+            color: var(--text-color);
+        }
+        
+        .summary-value.positive {
+            color: var(--success-color);
+        }
+        
+        .summary-value.negative {
+            color: var(--danger-color);
+        }
+        
+        .full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+        
+        .report-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .report-table th,
+        .report-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .report-table th {
+            background-color: rgba(0, 0, 0, 0.02);
+            font-weight: 500;
+            color: var(--text-color);
+        }
+        
+        .report-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .report-table tr:hover td {
+            background-color: rgba(0, 0, 0, 0.02);
+        }
+        
+        .amount-cell {
+            text-align: right;
+        }
+        
+        .amount-cell.income {
+            color: var(--success-color);
+        }
+        
+        .amount-cell.expense {
+            color: var(--danger-color);
+        }
+        
+        .category-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .export-options {
+            background-color: var(--background-white);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .export-title {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        
+        .export-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .export-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 15px;
+            border-radius: 5px;
+            background-color: var(--background-light);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .export-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .export-btn i {
+            font-size: 1.1rem;
+        }
+        
+        @media (max-width: 992px) {
+            .reports-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .reports-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .filter-form {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-chart-line"></i> FinançasPro</h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="transactions.html">Transações</a></li>
+                    <li><a href="goals.html">Metas</a></li>
+                    <li><a href="reports.html" class="active">Relatórios</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <a href="#" class="btn btn-outline"><i class="fas fa-user"></i> Minha Conta</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="reports-page">
+        <div class="container">
+            <div class="reports-header">
+                <h2 class="section-title">Relatórios Financeiros</h2>
+                <div class="btn-group">
+                    <button class="btn btn-outline active" data-period="month">Mensal</button>
+                    <button class="btn btn-outline" data-period="quarter">Trimestral</button>
+                    <button class="btn btn-outline" data-period="year">Anual</button>
+                </div>
+            </div>
+            
+            <div class="report-filters">
+                <form class="filter-form">
+                    <div class="form-group">
+                        <label class="form-label" for="startDate">Data Inicial</label>
+                        <input type="date" class="form-input" id="startDate" value="2023-01-01">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="endDate">Data Final</label>
+                        <input type="date" class="form-input" id="endDate" value="2023-12-31">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="categoryFilter">Categoria</label>
+                        <select class="form-select" id="categoryFilter">
+                            <option value="all">Todas as Categorias</option>
+                            <option value="food">Alimentação</option>
+                            <option value="transport">Transporte</option>
+                            <option value="housing">Moradia</option>
+                            <option value="entertainment">Entretenimento</option>
+                            <option value="health">Saúde</option>
+                            <option value="education">Educação</option>
+                            <option value="income">Receitas</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="accountFilter">Conta</label>
+                        <select class="form-select" id="accountFilter">
+                            <option value="all">Todas as Contas</option>
+                            <option value="checking">Conta Corrente</option>
+                            <option value="savings">Poupança</option>
+                            <option value="investment">Investimentos</option>
+                            <option value="credit">Cartão de Crédito</option>
+                        </select>
+                    </div>
+                </form>
+                
+                <div class="filter-actions">
+                    <button class="btn btn-outline" id="resetFilters">Limpar Filtros</button>
+                    <button class="btn btn-primary" id="applyFilters">Aplicar Filtros</button>
+                </div>
+            </div>
+            
+            <div class="reports-grid">
+                <!-- Relatório de Receitas vs Despesas -->
+                <div class="report-card">
+                    <div class="report-header">
+                        <h3 class="report-title">Receitas vs Despesas</h3>
+                        <div class="report-actions">
+                            <button class="report-action-btn" title="Baixar">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <button class="report-action-btn" title="Expandir">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="report-body">
+                        <div class="chart-container">
+                            <canvas id="incomeExpenseChart"></canvas>
+                        </div>
+                        <div class="report-summary">
+                            <div class="summary-item">
+                                <span class="summary-label">Total de Receitas:</span>
+                                <span class="summary-value positive">R$ 12.500,00</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Total de Despesas:</span>
+                                <span class="summary-value negative">R$ 8.750,00</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Saldo:</span>
+                                <span class="summary-value positive">R$ 3.750,00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Relatório de Despesas por Categoria -->
+                <div class="report-card">
+                    <div class="report-header">
+                        <h3 class="report-title">Despesas por Categoria</h3>
+                        <div class="report-actions">
+                            <button class="report-action-btn" title="Baixar">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <button class="report-action-btn" title="Expandir">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="report-body">
+                        <div class="chart-container">
+                            <canvas id="expenseCategoryChart"></canvas>
+                        </div>
+                        <div class="report-summary">
+                            <div class="summary-item">
+                                <span class="summary-label">Maior Categoria:</span>
+                                <span class="summary-value">Moradia (35%)</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Menor Categoria:</span>
+                                <span class="summary-value">Entretenimento (8%)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Relatório de Fluxo de Caixa -->
+                <div class="report-card">
+                    <div class="report-header">
+                        <h3 class="report-title">Fluxo de Caixa</h3>
+                        <div class="report-actions">
+                            <button class="report-action-btn" title="Baixar">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <button class="report-action-btn" title="Expandir">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="report-body">
+                        <div class="chart-container">
+                            <canvas id="cashFlowChart"></canvas>
+                        </div>
+                        <div class="report-summary">
+                            <div class="summary-item">
+                                <span class="summary-label">Saldo Inicial:</span>
+                                <span class="summary-value">R$ 5.000,00</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Saldo Final:</span>
+                                <span class="summary-value positive">R$ 8.750,00</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Variação:</span>
+                                <span class="summary-value positive">+R$ 3.750,00 (75%)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Relatório de Tendências -->
+                <div class="report-card">
+                    <div class="report-header">
+                        <h3 class="report-title">Tendências de Gastos</h3>
+                        <div class="report-actions">
+                            <button class="report-action-btn" title="Baixar">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <button class="report-action-btn" title="Expandir">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="report-body">
+                        <div class="chart-container">
+                            <canvas id="trendChart"></canvas>
+                        </div>
+                        <div class="report-summary">
+                            <div class="summary-item">
+                                <span class="summary-label">Tendência de Despesas:</span>
+                                <span class="summary-value negative">+5% ao mês</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Tendência de Receitas:</span>
+                                <span class="summary-value positive">+3% ao mês</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Relatório de Orçamento vs Real -->
+                <div class="report-card full-width">
+                    <div class="report-header">
+                        <h3 class="report-title">Orçamento vs Real</h3>
+                        <div class="report-actions">
+                            <button class="report-action-btn" title="Baixar">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <button class="report-action-btn" title="Expandir">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="report-body">
+                        <div class="chart-container">
+                            <canvas id="budgetVsActualChart"></canvas>
+                        </div>
+                        <div class="table-container">
+                            <table class="report-table">
+                                <thead>
+                                    <tr>
+                                        <th>Categoria</th>
+                                        <th>Orçamento</th>
+                                        <th>Real</th>
+                                        <th>Diferença</th>
+                                        <th>% do Orçamento</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <span class="category-indicator" style="background-color: #FF6384;"></span>
+                                            Alimentação
+                                        </td>
+                                        <td class="amount-cell">R$ 1.200,00</td>
+                                        <td class="amount-cell">R$ 1.350,00</td>
+                                        <td class="amount-cell expense">-R$ 150,00</td>
+                                        <td>112,5%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <span class="category-indicator" style="background-color: #36A2EB;"></span>
+                                            Transporte
+                                        </td>
+                                        <td class="amount-cell">R$ 800,00</td>
+                                        <td class="amount-cell">R$ 720,00</td>
+                                        <td class="amount-cell income">+R$ 80,00</td>
+                                        <td>90%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <span class="category-indicator" style="background-color: #FFCE56;"></span>
+                                            Moradia
+                                        </td>
+                                        <td class="amount-cell">R$ 3.000,00</td>
+                                        <td class="amount-cell">R$ 3.000,00</td>
+                                        <td class="amount-cell">R$ 0,00</td>
+                                        <td>100%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <span class="category-indicator" style="background-color: #4BC0C0;"></span>
+                                            Entretenimento
+                                        </td>
+                                        <td class="amount-cell">R$ 500,00</td>
+                                        <td class="amount-cell">R$ 680,00</td>
+                                        <td class="amount-cell expense">-R$ 180,00</td>
+                                        <td>136%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <span class="category-indicator" style="background-color: #9966FF;"></span>
+                                            Saúde
+                                        </td>
+                                        <td class="amount-cell">R$ 1.000,00</td>
+                                        <td class="amount-cell">R$ 850,00</td>
+                                        <td class="amount-cell income">+R$ 150,00</td>
+                                        <td>85%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <span class="category-indicator" style="background-color: #FF9F40;"></span>
+                                            Educação
+                                        </td>
+                                        <td class="amount-cell">R$ 1.500,00</td>
+                                        <td class="amount-cell">R$ 1.500,00</td>
+                                        <td class="amount-cell">R$ 0,00</td>
+                                        <td>100%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <span class="category-indicator" style="background-color: #C9CBCF;"></span>
+                                            Outros
+                                        </td>
+                                        <td class="amount-cell">R$ 800,00</td>
+                                        <td class="amount-cell">R$ 650,00</td>
+                                        <td class="amount-cell income">+R$ 150,00</td>
+                                        <td>81,25%</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Total</strong></td>
+                                        <td class="amount-cell"><strong>R$ 8.800,00</strong></td>
+                                        <td class="amount-cell"><strong>R$ 8.750,00</strong></td>
+                                        <td class="amount-cell income"><strong>+R$ 50,00</strong></td>
+                                        <td><strong>99,4%</strong></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="export-options">
+                <h3 class="export-title">Exportar Relatórios</h3>
+                <div class="export-buttons">
+                    <button class="export-btn">
+                        <i class="far fa-file-pdf"></i> PDF
+                    </button>
+                    <button class="export-btn">
+                        <i class="far fa-file-excel"></i> Excel
+                    </button>
+                    <button class="export-btn">
+                        <i class="far fa-file-csv"></i> CSV
+                    </button>
+                    <button class="export-btn">
+                        <i class="fas fa-print"></i> Imprimir
+                    </button>
+                    <button class="export-btn">
+                        <i class="fas fa-envelope"></i> Enviar por E-mail
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <h3><i class="fas fa-chart-line"></i> FinançasPro</h3>
+                    <p>Sua plataforma completa para gestão financeira pessoal e familiar.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="features.html">Recursos</a></li>
+                        <li><a href="pricing.html">Planos</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Suporte</h4>
+                    <ul>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="contact.html">Contato</a></li>
+                        <li><a href="privacy.html">Privacidade</a></li>
+                        <li><a href="terms.html">Termos de Uso</a></li>
+                    </ul>
+                </div>
+                <div class="footer-newsletter">
+                    <h4>Fique por dentro</h4>
+                    <p>Receba dicas financeiras e novidades do FinançasPro</p>
+                    <form>
+                        <input type="email" placeholder="Seu e-mail">
+                        <button type="submit" class="btn btn-primary">Inscrever</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 FinançasPro. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Configuração dos gráficos
+            const setupCharts = () => {
+                // Gráfico de Receitas vs Despesas
+                const incomeExpenseCtx = document.getElementById('incomeExpenseChart').getContext('2d');
+                const incomeExpenseChart = new Chart(incomeExpenseCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
+                        datasets: [
+                            {
+                                label: 'Receitas',
+                                data: [1200, 1300, 1100, 1400, 1500, 1300, 1200, 1100, 1300, 1400, 1500, 1200],
+                                backgroundColor: 'rgba(75, 192, 192, 0.7)',
+                                borderColor: 'rgba(75, 192, 192, 1)',
+                                borderWidth: 1
+                            },
+                            {
+                                label: 'Despesas',
+                                data: [900, 800, 950, 1000, 850, 900, 950, 800, 750, 850, 900, 1000],
+                                backgroundColor: 'rgba(255, 99, 132, 0.7)',
+                                borderColor: 'rgba(255, 99, 132, 1)',
+                                borderWidth: 1
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    callback: function(value) {
+                                        return 'R$ ' + value;
+                                    }
+                                }
+                            }
+                        },
+                        plugins: {
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return context.dataset.label + ': R$ ' + context.raw;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+                
+                // Gráfico de Despesas por Categoria
+                const expenseCategoryCtx = document.getElementById('expenseCategoryChart').getContext('2d');
+                const expenseCategoryChart = new Chart(expenseCategoryCtx, {
+                    type: 'pie',
+                    data: {
+                        labels: ['Moradia', 'Alimentação', 'Transporte', 'Saúde', 'Educação', 'Entretenimento', 'Outros'],
+                        datasets: [{
+                            data: [35, 20, 15, 10, 8, 7, 5],
+                            backgroundColor: [
+                                '#FFCE56', // Moradia
+                                '#FF6384', // Alimentação
+                                '#36A2EB', // Transporte
+                                '#9966FF', // Saúde
+                                '#FF9F40', // Educação
+                                '#4BC0C0', // Entretenimento
+                                '#C9CBCF'  // Outros
+                            ],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return context.label + ': ' + context.raw + '%';
+                                    }
+                                }
+                            },
+                            legend: {
+                                position: 'right'
+                            }
+                        }
+                    }
+                });
+                
+                // Gráfico de Fluxo de Caixa
+                const cashFlowCtx = document.getElementById('cashFlowChart').getContext('2d');
+                const cashFlowChart = new Chart(cashFlowCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
+                        datasets: [{
+                            label: 'Saldo',
+                            data: [5000, 5300, 5450, 5850, 6500, 6900, 7150, 7450, 8000, 8550, 8400, 8750],
+                            backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                            borderColor: 'rgba(54, 162, 235, 1)',
+                            borderWidth: 2,
+                            fill: true,
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                ticks: {
+                                    callback: function(value) {
+                                        return 'R$ ' + value;
+                                    }
+                                }
+                            }
+                        },
+                        plugins: {
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return 'Saldo: R$ ' + context.raw;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+                
+                // Gráfico de Tendências
+                const trendCtx = document.getElementById('trendChart').getContext('2d');
+                const trendChart = new Chart(trendCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
+                        datasets: [
+                            {
+                                label: 'Despesas',
+                                data: [800, 840, 882, 926, 972, 1021, 1072, 1126, 1182, 1241, 1303, 1368],
+                                borderColor: 'rgba(255, 99, 132, 1)',
+                                backgroundColor: 'rgba(255, 99, 132, 0.1)',
+                                borderWidth: 2,
+                                fill: false,
+                                tension: 0.4
+                            },
+                            {
+                                label: 'Receitas',
+                                data: [1200, 1236, 1273, 1311, 1351, 1391, 1433, 1476, 1520, 1566, 1613, 1661],
+                                borderColor: 'rgba(75, 192, 192, 1)',
+                                backgroundColor: 'rgba(75, 192, 192, 0.1)',
+                                borderWidth: 2,
+                                fill: false,
+                                tension: 0.4
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                ticks: {
+                                    callback: function(value) {
+                                        return 'R$ ' + value;
+                                    }
+                                }
+                            }
+                        },
+                        plugins: {
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return context.dataset.label + ': R$ ' + context.raw;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+                
+                // Gráfico de Orçamento vs Real
+                const budgetVsActualCtx = document.getElementById('budgetVsActualChart').getContext('2d');
+                const budgetVsActualChart = new Chart(budgetVsActualCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Alimentação', 'Transporte', 'Moradia', 'Entretenimento', 'Saúde', 'Educação', 'Outros'],
+                        datasets: [
+                            {
+                                label: 'Orçamento',
+                                data: [1200, 800, 3000, 500, 1000, 1500, 800],
+                                backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                                borderColor: 'rgba(54, 162, 235, 1)',
+                                borderWidth: 1
+                            },
+                            {
+                                label: 'Real',
+                                data: [1350, 720, 3000, 680, 850, 1500, 650],
+                                backgroundColor: 'rgba(255, 159, 64, 0.7)',
+                                borderColor: 'rgba(255, 159, 64, 1)',
+                                borderWidth: 1
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    callback: function(value) {
+                                        return 'R$ ' + value;
+                                    }
+                                }
+                            }
+                        },
+                        plugins: {
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return context.dataset.label + ': R$ ' + context.raw;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            };
+            
+            // Inicializar gráficos
+            setupCharts();
+            
+            // Alternar entre períodos
+            const periodButtons = document.querySelectorAll('.btn-group .btn');
+            periodButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remover classe ativa de todos os botões
+                    periodButtons.forEach(btn => btn.classList.remove('active'));
+                    // Adicionar classe ativa ao botão clicado
+                    this.classList.add('active');
+                    
+                    // Aqui você atualizaria os dados dos gráficos com base no período selecionado
+                    // Por simplicidade, apenas simulamos uma atualização
+                    alert('Alterando para período: ' + this.getAttribute('data-period'));
+                });
+            });
+            
+            // Aplicar filtros
+            const applyFiltersBtn = document.getElementById('applyFilters');
+            applyFiltersBtn.addEventListener('click', function() {
+                const startDate = document.getElementById('startDate').value;
+                const endDate = document.getElementById('endDate').value;
+                const category = document.getElementById('categoryFilter').value;
+                const account = document.getElementById('accountFilter').value;
+                
+                // Aqui você atualizaria os dados dos gráficos com base nos filtros
+                // Por simplicidade, apenas exibimos os valores selecionados
+                alert(`Filtros aplicados:\nData Inicial: ${startDate}\nData Final: ${endDate}\nCategoria: ${category}\nConta: ${account}`);
+            });
+            
+            // Resetar filtros
+            const resetFiltersBtn = document.getElementById('resetFilters');
+            resetFiltersBtn.addEventListener('click', function() {
+                document.getElementById('startDate').value = '2023-01-01';
+                document.getElementById('endDate').value = '2023-12-31';
+                document.getElementById('categoryFilter').value = 'all';
+                document.getElementById('accountFilter').value = 'all';
+            });
+            
+            // Botões de exportação
+            const exportButtons = document.querySelectorAll('.export-btn');
+            exportButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const format = this.textContent.trim();
+                    alert(`Exportando relatórios em formato ${format}...`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

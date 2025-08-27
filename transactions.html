@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transações - FinançasPro</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos específicos para a página de transações */
+        .transactions-page {
+            padding: 40px 0;
+        }
+        
+        .transactions-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .transactions-filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .filter-label {
+            font-weight: 500;
+            color: var(--text-color);
+        }
+        
+        .filter-select {
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            background-color: var(--background-white);
+            color: var(--text-color);
+        }
+        
+        .filter-input {
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            background-color: var(--background-white);
+            color: var(--text-color);
+        }
+        
+        .transactions-table-container {
+            background-color: var(--background-white);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        
+        .transactions-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .transactions-table th {
+            background-color: #f9fafb;
+            padding: 15px;
+            text-align: left;
+            font-weight: 500;
+            color: var(--text-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .transactions-table td {
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .transactions-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .transaction-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .transaction-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+        
+        .icon-positive {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--success-color);
+        }
+        
+        .icon-negative {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: var(--danger-color);
+        }
+        
+        .transaction-details h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+        
+        .transaction-details p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .transaction-amount {
+            font-weight: 500;
+        }
+        
+        .amount-positive {
+            color: var(--success-color);
+        }
+        
+        .amount-negative {
+            color: var(--danger-color);
+        }
+        
+        .transaction-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .action-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f9fafb;
+            color: var(--text-light);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .action-btn:hover {
+            background-color: var(--border-color);
+            color: var(--text-color);
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            gap: 5px;
+        }
+        
+        .pagination-item {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 5px;
+            background-color: var(--background-white);
+            color: var(--text-color);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .pagination-item:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .pagination-item.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .add-transaction-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: var(--background-white);
+            border-radius: 10px;
+            width: 100%;
+            max-width: 500px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 500;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-select {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 1rem;
+            background-color: var(--background-white);
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 30px;
+        }
+        
+        .transaction-type-toggle {
+            display: flex;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        
+        .type-option {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .type-option.income {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--success-color);
+        }
+        
+        .type-option.expense {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: var(--danger-color);
+        }
+        
+        .type-option.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .transactions-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .transactions-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .filter-group {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-chart-line"></i> FinançasPro</h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="transactions.html" class="active">Transações</a></li>
+                    <li><a href="goals.html">Metas</a></li>
+                    <li><a href="reports.html">Relatórios</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <a href="#" class="btn btn-outline"><i class="fas fa-user"></i> Minha Conta</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="transactions-page">
+        <div class="container">
+            <div class="transactions-header">
+                <h2 class="section-title">Minhas Transações</h2>
+                <button id="addTransactionBtn" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Nova Transação
+                </button>
+            </div>
+            
+            <div class="transactions-filters">
+                <div class="filter-group">
+                    <span class="filter-label">Tipo:</span>
+                    <select class="filter-select" id="typeFilter">
+                        <option value="all">Todos</option>
+                        <option value="income">Receitas</option>
+                        <option value="expense">Despesas</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <span class="filter-label">Categoria:</span>
+                    <select class="filter-select" id="categoryFilter">
+                        <option value="all">Todas</option>
+                        <option value="salary">Salário</option>
+                        <option value="freelance">Freelance</option>
+                        <option value="investment">Investimentos</option>
+                        <option value="housing">Moradia</option>
+                        <option value="food">Alimentação</option>
+                        <option value="transport">Transporte</option>
+                        <option value="leisure">Lazer</option>
+                        <option value="health">Saúde</option>
+                        <option value="education">Educação</option>
+                        <option value="other">Outros</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <span class="filter-label">Período:</span>
+                    <select class="filter-select" id="periodFilter">
+                        <option value="current-month">Mês Atual</option>
+                        <option value="last-month">Mês Passado</option>
+                        <option value="last-3-months">Últimos 3 Meses</option>
+                        <option value="last-6-months">Últimos 6 Meses</option>
+                        <option value="current-year">Ano Atual</option>
+                        <option value="custom">Personalizado</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group" id="customDateFilter" style="display: none;">
+                    <span class="filter-label">De:</span>
+                    <input type="date" class="filter-input" id="startDate">
+                    <span class="filter-label">Até:</span>
+                    <input type="date" class="filter-input" id="endDate">
+                </div>
+                
+                <div class="filter-group">
+                    <button class="btn btn-outline" id="applyFilters">
+                        <i class="fas fa-filter"></i> Aplicar Filtros
+                    </button>
+                </div>
+            </div>
+            
+            <div class="transactions-table-container">
+                <table class="transactions-table">
+                    <thead>
+                        <tr>
+                            <th>Transação</th>
+                            <th>Categoria</th>
+                            <th>Data</th>
+                            <th>Valor</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="transaction-info">
+                                    <div class="transaction-icon icon-positive">
+                                        <i class="fas fa-arrow-down"></i>
+                                    </div>
+                                    <div class="transaction-details">
+                                        <h4>Salário</h4>
+                                        <p>Pagamento mensal</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Salário</td>
+                            <td>22/08/2023</td>
+                            <td class="transaction-amount amount-positive">+ R$ 3.500,00</td>
+                            <td>
+                                <div class="transaction-actions">
+                                    <button class="action-btn edit-transaction" data-id="1">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="action-btn delete-transaction" data-id="1">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <div class="transaction-info">
+                                    <div class="transaction-icon icon-negative">
+                                        <i class="fas fa-arrow-up"></i>
+                                    </div>
+                                    <div class="transaction-details">
+                                        <h4>Aluguel</h4>
+                                        <p>Apartamento</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Moradia</td>
+                            <td>15/08/2023</td>
+                            <td class="transaction-amount amount-negative">- R$ 1.200,00</td>
+                            <td>
+                                <div class="transaction-actions">
+                                    <button class="action-btn edit-transaction" data-id="2">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="action-btn delete-transaction" data-id="2">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <div class="transaction-info">
+                                    <div class="transaction-icon icon-negative">
+                                        <i class="fas fa-arrow-up"></i>
+                                    </div>
+                                    <div class="transaction-details">
+                                        <h4>Supermercado</h4>
+                                        <p>Compras da semana</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Alimentação</td>
+                            <td>10/08/2023</td>
+                            <td class="transaction-amount amount-negative">- R$ 450,00</td>
+                            <td>
+                                <div class="transaction-actions">
+                                    <button class="action-btn edit-transaction" data-id="3">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="action-btn delete-transaction" data-id="3">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <div class="transaction-info">
+                                    <div class="transaction-icon icon-positive">
+                                        <i class="fas fa-arrow-down"></i>
+                                    </div>
+                                    <div class="transaction-details">
+                                        <h4>Freelance</h4>
+                                        <p>Projeto de design</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Freelance</td>
+                            <td>05/08/2023</td>
+                            <td class="transaction-amount amount-positive">+ R$ 800,00</td>
+                            <td>
+                                <div class="transaction-actions">
+                                    <button class="action-btn edit-transaction" data-id="4">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="action-btn delete-transaction" data-id="4">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <div class="transaction-info">
+                                    <div class="transaction-icon icon-negative">
+                                        <i class="fas fa-arrow-up"></i>
+                                    </div>
+                                    <div class="transaction-details">
+                                        <h4>Conta de Luz</h4>
+                                        <p>Fatura mensal</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Moradia</td>
+                            <td>08/08/2023</td>
+                            <td class="transaction-amount amount-negative">- R$ 180,00</td>
+                            <td>
+                                <div class="transaction-actions">
+                                    <button class="action-btn edit-transaction" data-id="5">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="action-btn delete-transaction" data-id="5">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <div class="transaction-info">
+                                    <div class="transaction-icon icon-negative">
+                                        <i class="fas fa-arrow-up"></i>
+                                    </div>
+                                    <div class="transaction-details">
+                                        <h4>Academia</h4>
+                                        <p>Mensalidade</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Saúde</td>
+                            <td>03/08/2023</td>
+                            <td class="transaction-amount amount-negative">- R$ 120,00</td>
+                            <td>
+                                <div class="transaction-actions">
+                                    <button class="action-btn edit-transaction" data-id="6">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="action-btn delete-transaction" data-id="6">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <div class="transaction-info">
+                                    <div class="transaction-icon icon-positive">
+                                        <i class="fas fa-arrow-down"></i>
+                                    </div>
+                                    <div class="transaction-details">
+                                        <h4>Dividendos</h4>
+                                        <p>Ações</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Investimentos</td>
+                            <td>03/08/2023</td>
+                            <td class="transaction-amount amount-positive">+ R$ 230,00</td>
+                            <td>
+                                <div class="transaction-actions">
+                                    <button class="action-btn edit-transaction" data-id="7">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="action-btn delete-transaction" data-id="7">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="pagination">
+                <div class="pagination-item"><i class="fas fa-chevron-left"></i></div>
+                <div class="pagination-item active">1</div>
+                <div class="pagination-item">2</div>
+                <div class="pagination-item">3</div>
+                <div class="pagination-item"><i class="fas fa-chevron-right"></i></div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Modal para adicionar/editar transação -->
+    <div class="add-transaction-modal" id="transactionModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Nova Transação</h3>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            
+            <div class="transaction-type-toggle">
+                <div class="type-option income active" data-type="income">Receita</div>
+                <div class="type-option expense" data-type="expense">Despesa</div>
+            </div>
+            
+            <form id="transactionForm">
+                <div class="form-group">
+                    <label class="form-label" for="transactionName">Nome da Transação</label>
+                    <input type="text" class="form-input" id="transactionName" placeholder="Ex: Salário, Aluguel, etc." required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="transactionAmount">Valor (R$)</label>
+                    <input type="number" class="form-input" id="transactionAmount" step="0.01" min="0.01" placeholder="0,00" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="transactionDate">Data</label>
+                    <input type="date" class="form-input" id="transactionDate" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="transactionCategory">Categoria</label>
+                    <select class="form-select" id="transactionCategory" required>
+                        <!-- Categorias de Receita -->
+                        <optgroup label="Receitas" id="incomeCategories">
+                            <option value="salary">Salário</option>
+                            <option value="freelance">Freelance</option>
+                            <option value="investment">Investimentos</option>
+                            <option value="other_income">Outros</option>
+                        </optgroup>
+                        
+                        <!-- Categorias de Despesa -->
+                        <optgroup label="Despesas" id="expenseCategories" style="display: none;">
+                            <option value="housing">Moradia</option>
+                            <option value="food">Alimentação</option>
+                            <option value="transport">Transporte</option>
+                            <option value="leisure">Lazer</option>
+                            <option value="health">Saúde</option>
+                            <option value="education">Educação</option>
+                            <option value="other_expense">Outros</option>
+                        </optgroup>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="transactionDescription">Descrição (opcional)</label>
+                    <textarea class="form-input" id="transactionDescription" rows="3" placeholder="Adicione detalhes sobre esta transação"></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" id="cancelTransaction">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <h3><i class="fas fa-chart-line"></i> FinançasPro</h3>
+                    <p>Sua plataforma completa para gestão financeira pessoal e familiar.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="features.html">Recursos</a></li>
+                        <li><a href="pricing.html">Planos</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Suporte</h4>
+                    <ul>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="contact.html">Contato</a></li>
+                        <li><a href="privacy.html">Privacidade</a></li>
+                        <li><a href="terms.html">Termos de Uso</a></li>
+                    </ul>
+                </div>
+                <div class="footer-newsletter">
+                    <h4>Fique por dentro</h4>
+                    <p>Receba dicas financeiras e novidades do FinançasPro</p>
+                    <form>
+                        <input type="email" placeholder="Seu e-mail">
+                        <button type="submit" class="btn btn-primary">Inscrever</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 FinançasPro. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mostrar/ocultar filtro de data personalizada
+            const periodFilter = document.getElementById('periodFilter');
+            const customDateFilter = document.getElementById('customDateFilter');
+            
+            periodFilter.addEventListener('change', function() {
+                if (this.value === 'custom') {
+                    customDateFilter.style.display = 'flex';
+                } else {
+                    customDateFilter.style.display = 'none';
+                }
+            });
+            
+            // Modal de transação
+            const transactionModal = document.getElementById('transactionModal');
+            const addTransactionBtn = document.getElementById('addTransactionBtn');
+            const closeModal = document.getElementById('closeModal');
+            const cancelTransaction = document.getElementById('cancelTransaction');
+            
+            // Abrir modal
+            addTransactionBtn.addEventListener('click', function() {
+                transactionModal.style.display = 'flex';
+                document.body.style.overflow = 'hidden'; // Impedir rolagem
+            });
+            
+            // Fechar modal
+            function closeTransactionModal() {
+                transactionModal.style.display = 'none';
+                document.body.style.overflow = 'auto'; // Permitir rolagem
+                document.getElementById('transactionForm').reset();
+            }
+            
+            closeModal.addEventListener('click', closeTransactionModal);
+            cancelTransaction.addEventListener('click', closeTransactionModal);
+            
+            // Fechar modal ao clicar fora
+            transactionModal.addEventListener('click', function(e) {
+                if (e.target === transactionModal) {
+                    closeTransactionModal();
+                }
+            });
+            
+            // Alternar tipo de transação
+            const typeOptions = document.querySelectorAll('.type-option');
+            const incomeCategories = document.getElementById('incomeCategories');
+            const expenseCategories = document.getElementById('expenseCategories');
+            
+            typeOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remover classe active de todas as opções
+                    typeOptions.forEach(opt => opt.classList.remove('active'));
+                    
+                    // Adicionar classe active à opção clicada
+                    this.classList.add('active');
+                    
+                    // Mostrar categorias apropriadas
+                    if (this.getAttribute('data-type') === 'income') {
+                        incomeCategories.style.display = 'block';
+                        expenseCategories.style.display = 'none';
+                    } else {
+                        incomeCategories.style.display = 'none';
+                        expenseCategories.style.display = 'block';
+                    }
+                });
+            });
+            
+            // Editar transação
+            const editButtons = document.querySelectorAll('.edit-transaction');
+            
+            editButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const transactionId = this.getAttribute('data-id');
+                    // Aqui você buscaria os dados da transação pelo ID
+                    // e preencheria o formulário
+                    
+                    // Exemplo simulado:
+                    document.querySelector('.modal-title').textContent = 'Editar Transação';
+                    transactionModal.style.display = 'flex';
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+            
+            // Excluir transação
+            const deleteButtons = document.querySelectorAll('.delete-transaction');
+            
+            deleteButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const transactionId = this.getAttribute('data-id');
+                    if (confirm('Tem certeza que deseja excluir esta transação?')) {
+                        // Aqui você excluiria a transação pelo ID
+                        console.log('Excluindo transação ID:', transactionId);
+                        // Em um caso real, você enviaria uma requisição ao servidor
+                        // e removeria a linha da tabela após confirmação
+                    }
+                });
+            });
+            
+            // Envio do formulário
+            const transactionForm = document.getElementById('transactionForm');
+            
+            transactionForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Coletar dados do formulário
+                const formData = {
+                    name: document.getElementById('transactionName').value,
+                    amount: document.getElementById('transactionAmount').value,
+                    date: document.getElementById('transactionDate').value,
+                    category: document.getElementById('transactionCategory').value,
+                    description: document.getElementById('transactionDescription').value,
+                    type: document.querySelector('.type-option.active').getAttribute('data-type')
+                };
+                
+                // Em um caso real, você enviaria esses dados para o servidor
+                console.log('Dados da transação:', formData);
+                
+                // Fechar modal e resetar formulário
+                closeTransactionModal();
+                
+                // Simulação de adição à tabela (em um caso real, você recarregaria os dados)
+                alert('Transação salva com sucesso!');
+            });
+            
+            // Definir data atual no campo de data
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const day = String(today.getDate()).padStart(2, '0');
+            document.getElementById('transactionDate').value = `${year}-${month}-${day}`;
+        });
+    </script>
+</body>
+</html>

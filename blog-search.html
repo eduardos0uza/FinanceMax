@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados da Busca - FinançasPro</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos específicos para a página de resultados de busca */
+        .search-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .search-header {
+            margin-bottom: 40px;
+        }
+        
+        .search-title {
+            font-size: 2rem;
+            color: var(--text-color);
+            margin-bottom: 20px;
+        }
+        
+        .search-form {
+            display: flex;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            border-right: none;
+            border-radius: 5px 0 0 5px;
+            font-size: 1rem;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .search-button {
+            padding: 15px 25px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .search-button:hover {
+            background-color: var(--primary-color-dark);
+        }
+        
+        .search-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .search-filter {
+            padding: 8px 15px;
+            background-color: var(--background-light);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .search-filter.active {
+            background-color: var(--primary-color-light);
+            color: var(--primary-color);
+            border-color: var(--primary-color-light);
+        }
+        
+        .search-filter:hover {
+            background-color: var(--primary-color-light);
+            color: var(--primary-color);
+        }
+        
+        .search-results-info {
+            margin-bottom: 30px;
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+        
+        .search-results {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .search-result-card {
+            background-color: var(--background-white);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .search-result-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .search-result-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .search-result-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+        
+        .search-result-card:hover .search-result-image img {
+            transform: scale(1.05);
+        }
+        
+        .search-result-content {
+            padding: 25px;
+        }
+        
+        .search-result-category {
+            display: inline-block;
+            padding: 5px 15px;
+            background-color: var(--primary-color-light);
+            color: var(--primary-color);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .search-result-title {
+            font-size: 1.3rem;
+            color: var(--text-color);
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+        
+        .search-result-title a {
+            color: inherit;
+            text-decoration: none;
+        }
+        
+        .search-result-title a:hover {
+            color: var(--primary-color);
+        }
+        
+        .search-result-excerpt {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+        
+        .search-result-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+        
+        .search-result-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .search-result-author-image {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 8px;
+        }
+        
+        .search-result-date {
+            display: flex;
+            align-items: center;
+        }
+        
+        .search-result-date i {
+            margin-right: 5px;
+        }
+        
+        .search-pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 50px;
+            gap: 10px;
+        }
+        
+        .search-pagination-item {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            color: var(--text-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .search-pagination-item.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .search-pagination-item:hover:not(.active) {
+            background-color: var(--background-light);
+        }
+        
+        .search-no-results {
+            text-align: center;
+            padding: 50px 0;
+        }
+        
+        .search-no-results-icon {
+            font-size: 3rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+        
+        .search-no-results-title {
+            font-size: 1.5rem;
+            color: var(--text-color);
+            margin-bottom: 15px;
+        }
+        
+        .search-no-results-text {
+            color: var(--text-light);
+            margin-bottom: 30px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .search-suggestions {
+            margin-top: 40px;
+        }
+        
+        .search-suggestions-title {
+            font-size: 1.3rem;
+            color: var(--text-color);
+            margin-bottom: 20px;
+        }
+        
+        .search-suggestions-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .search-suggestion {
+            padding: 8px 15px;
+            background-color: var(--background-light);
+            border-radius: 20px;
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .search-suggestion:hover {
+            background-color: var(--primary-color-light);
+            color: var(--primary-color);
+        }
+        
+        @media (max-width: 768px) {
+            .search-results {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">FinançasPro</a>
+                </div>
+                <nav class="nav-menu">
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="blog.html" class="active">Blog</a></li>
+                        <li><a href="about.html">Sobre</a></li>
+                        <li><a href="contact.html">Contato</a></li>
+                    </ul>
+                </nav>
+                <div class="header-buttons">
+                    <a href="login.html" class="btn btn-outline">Entrar</a>
+                    <a href="register.html" class="btn btn-primary">Cadastrar</a>
+                </div>
+                <div class="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="search-container">
+        <div class="search-header">
+            <h1 class="search-title">Resultados da Busca</h1>
+            <form class="search-form">
+                <input type="text" class="search-input" placeholder="Buscar no blog..." value="investimentos">
+                <button type="submit" class="search-button">
+                    <i class="fas fa-search"></i>
+                </button>
+            </form>
+            <div class="search-filters">
+                <span class="search-filter active">Todos</span>
+                <span class="search-filter">Investimentos</span>
+                <span class="search-filter">Economia</span>
+                <span class="search-filter">Orçamento</span>
+                <span class="search-filter">Dívidas</span>
+                <span class="search-filter">Aposentadoria</span>
+            </div>
+            <div class="search-results-info">
+                <p>Encontrados 8 resultados para "investimentos"</p>
+            </div>
+        </div>
+        
+        <div class="search-results">
+            <div class="search-result-card">
+                <div class="search-result-image">
+                    <svg width="100%" height="100%" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Fundo do gráfico financeiro -->
+                        <rect width="800" height="400" fill="#f8fafc" />
+                        
+                        <!-- Grade de fundo -->
+                        <g stroke="#e2e8f0" stroke-width="1">
+                            <line x1="0" y1="100" x2="800" y2="100" />
+                            <line x1="0" y1="200" x2="800" y2="200" />
+                            <line x1="0" y1="300" x2="800" y2="300" />
+                            
+                            <line x1="100" y1="0" x2="100" y2="400" />
+                            <line x1="200" y1="0" x2="200" y2="400" />
+                            <line x1="300" y1="0" x2="300" y2="400" />
+                            <line x1="400" y1="0" x2="400" y2="400" />
+                            <line x1="500" y1="0" x2="500" y2="400" />
+                            <line x1="600" y1="0" x2="600" y2="400" />
+                            <line x1="700" y1="0" x2="700" y2="400" />
+                        </g>
+                        
+                        <!-- Gráfico de linha principal -->
+                        <path d="M50,350 L150,330 L250,320 L350,280 L450,250 L550,200 L650,150 L750,100" stroke="#4c51bf" stroke-width="4" fill="none" />
+                        
+                        <!-- Área sob o gráfico principal -->
+                        <path d="M50,350 L150,330 L250,320 L350,280 L450,250 L550,200 L650,150 L750,100 L750,380 L50,380 Z" fill="#c3dafe" fill-opacity="0.5" />
+                        
+                        <!-- Pontos de dados no gráfico principal -->
+                        <circle cx="50" cy="350" r="8" fill="#4c51bf" />
+                        <circle cx="150" cy="330" r="8" fill="#4c51bf" />
+                        <circle cx="250" cy="320" r="8" fill="#4c51bf" />
+                        <circle cx="350" cy="280" r="8" fill="#4c51bf" />
+                        <circle cx="450" cy="250" r="8" fill="#4c51bf" />
+                        <circle cx="550" cy="200" r="8" fill="#4c51bf" />
+                        <circle cx="650" cy="150" r="8" fill="#4c51bf" />
+                        <circle cx="750" cy="100" r="8" fill="#4c51bf" />
+                    </svg>
+                </div>
+                <div class="search-result-content">
+                    <span class="search-result-category">Investimentos</span>
+                    <h3 class="search-result-title">
+                        <a href="blog-article.html">Como Começar a Investir com Pouco Dinheiro: Guia Completo para Iniciantes</a>
+                    </h3>
+                    <p class="search-result-excerpt">Muitas pessoas acreditam que precisam de uma grande quantia de dinheiro para começar a investir. No entanto, essa é uma das maiores barreiras mentais que impedem as pessoas de construírem patrimônio...</p>
+                    <div class="search-result-meta">
+                        <div class="search-result-author">
+                            <div class="search-result-author-image">
+                                <svg width="100%" height="100%" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="50" cy="50" r="50" fill="#4c51bf" />
+                                    <circle cx="50" cy="40" r="20" fill="#ebf4ff" />
+                                    <path d="M50,45 C35,45 25,60 25,75 L75,75 C75,60 65,45 50,45" fill="#ebf4ff" />
+                                </svg>
+                            </div>
+                            <span>Carlos Silva</span>
+                        </div>
+                        <div class="search-result-date">
+                            <i class="far fa-calendar-alt"></i>
+                            <span>15 de Julho de 2023</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="search-result-card">
+                <div class="search-result-image">
+                    <svg width="100%" height="100%" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Fundo do gráfico de pizza -->
+                        <rect width="800" height="400" fill="#f8fafc" />
+                        
+                        <!-- Gráfico de pizza -->
+                        <g transform="translate(400, 200)">
+                            <!-- Fatias do gráfico -->
+                            <path d="M0,0 L0,-150 A150,150 0 0,1 129.9,75 Z" fill="#4c51bf" />
+                            <path d="M0,0 L129.9,75 A150,150 0 0,1 -129.9,75 Z" fill="#38b2ac" />
+                            <path d="M0,0 L-129.9,75 A150,150 0 0,1 -75,-129.9 Z" fill="#ed8936" />
+                            <path d="M0,0 L-75,-129.9 A150,150 0 0,1 75,-129.9 Z" fill="#e53e3e" />
+                            <path d="M0,0 L75,-129.9 A150,150 0 0,1 0,-150 Z" fill="#805ad5" />
+                        </g>
+                        
+                        <!-- Legenda -->
+                        <g transform="translate(650, 200)">
+                            <rect x="-80" y="-80" width="20" height="20" fill="#4c51bf" />
+                            <text x="-50" y="-65" font-family="Arial" font-size="14" fill="#4a5568">Ações</text>
+                            
+                            <rect x="-80" y="-40" width="20" height="20" fill="#38b2ac" />
+                            <text x="-50" y="-25" font-family="Arial" font-size="14" fill="#4a5568">FIIs</text>
+                            
+                            <rect x="-80" y="0" width="20" height="20" fill="#ed8936" />
+                            <text x="-50" y="15" font-family="Arial" font-size="14" fill="#4a5568">Tesouro</text>
+                            
+                            <rect x="-80" y="40" width="20" height="20" fill="#e53e3e" />
+                            <text x="-50" y="55" font-family="Arial" font-size="14" fill="#4a5568">CDBs</text>
+                            
+                            <rect x="-80" y="80" width="20" height="20" fill="#805ad5" />
+                            <text x="-50" y="95" font-family="Arial" font-size="14" fill="#4a5568">ETFs</text>
+                        </g>
+                    </svg>
+                </div>
+                <div class="search-result-content">
+                    <span class="search-result-category">Investimentos</span>
+                    <h3 class="search-result-title">
+                        <a href="#">Diversificação de Investimentos: Por Que Não Colocar Todos os Ovos na Mesma Cesta</a>
+                    </h3>
+                    <p class="search-result-excerpt">A diversificação é uma das estratégias mais importantes para reduzir riscos em investimentos. Neste artigo, explicamos como distribuir seus recursos entre diferentes classes de ativos...</p>
+                    <div class="search-result-meta">
+                        <div class="search-result-author">
+                            <div class="search-result-author-image">
+                                <svg width="100%" height="100%" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="50" cy="50" r="50" fill="#38b2ac" />
+                                    <circle cx="50" cy="40" r="20" fill="#e6fffa" />
+                                    <path d="M50,45 C35,45 25,60 25,75 L75,75 C75,60 65,45 50,45" fill="#e6fffa" />
+                                </svg>
+                            </div>
+                            <span>Ana Oliveira</span>
+                        </div>
+                        <div class="search-result-date">
+                            <i class="far fa-calendar-alt"></i>
+                            <span>25 de Junho de 2023</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="search-result-card">
+                <div class="search-result-image">
+                    <svg width="100%" height="100%" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Fundo do gráfico de barras -->
+                        <rect width="800" height="400" fill="#f8fafc" />
+                        
+                        <!-- Grade de fundo -->
+                        <g stroke="#e2e8f0" stroke-width="1">
+                            <line x1="0" y1="100" x2="800" y2="100" />
+                            <line x1="0" y1="200" x2="800" y2="200" />
+                            <line x1="0" y1="300" x2="800" y2="300" />
+                        </g>
+                        
+                        <!-- Barras do gráfico -->
+                        <rect x="100" y="150" width="80" height="230" fill="#4c51bf" />
+                        <rect x="220" y="200" width="80" height="180" fill="#4c51bf" />
+                        <rect x="340" y="100" width="80" height="280" fill="#4c51bf" />
+                        <rect x="460" y="50" width="80" height="330" fill="#4c51bf" />
+                        <rect x="580" y="180" width="80" height="200" fill="#4c51bf" />
+                        
+                        <!-- Rótulos -->
+                        <text x="140" y="330" font-family="Arial" font-size="14" text-anchor="middle" fill="#4a5568">2019</text>
+                        <text x="260" y="330" font-family="Arial" font-size="14" text-anchor="middle" fill="#4a5568">2020</text>
+                        <text x="380" y="330" font-family="Arial" font-size="14" text-anchor="middle" fill="#4a5568">2021</text>
+                        <text x="500" y="330" font-family="Arial" font-size="14" text-anchor="middle" fill="#4a5568">2022</text>
+                        <text x="620" y="330" font-family="Arial" font-size="14" text-anchor="middle" fill="#4a5568">2023</text>
+                    </svg>
+                </div>
+                <div class="search-result-content">
+                    <span class="search-result-category">Investimentos</span>
+                    <h3 class="search-result-title">
+                        <a href="#">Renda Fixa vs. Renda Variável: Qual é a Melhor Opção para Seu Perfil?</a>
+                    </h3>
+                    <p class="search-result-excerpt">Entenda as diferenças entre investimentos de renda fixa e variável, e descubra qual opção se alinha melhor com seus objetivos financeiros e perfil de risco...</p>
+                    <div class="search-result-meta">
+                        <div class="search-result-author">
+                            <div class="search-result-author-image">
+                                <svg width="100%" height="100%" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="50" cy="50" r="50" fill="#ed8936" />
+                                    <circle cx="50" cy="40" r="20" fill="#fffaf0" />
+                                    <path d="M50,45 C35,45 25,60 25,75 L75,75 C75,60 65,45 50,45" fill="#fffaf0" />
+                                </svg>
+                            </div>
+                            <span>Roberto Santos</span>
+                        </div>
+                        <div class="search-result-date">
+                            <i class="far fa-calendar-alt"></i>
+                            <span>10 de Junho de 2023</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="search-result-card">
+                <div class="search-result-image">
+                    <svg width="100%" height="100%" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Fundo do gráfico de linha -->
+                        <rect width="800" height="400" fill="#f8fafc" />
+                        
+                        <!-- Grade de fundo -->
+                        <g stroke="#e2e8f0" stroke-width="1">
+                            <line x1="0" y1="100" x2="800" y2="100" />
+                            <line x1="0" y1="200" x2="800" y2="200" />
+                            <line x1="0" y1="300" x2="800" y2="300" />
+                        </g>
+                        
+                        <!-- Gráfico de linha 1 -->
+                        <path d="M50,300 L150,280 L250,250 L350,200 L450,150 L550,120 L650,100 L750,50" stroke="#4c51bf" stroke-width="3" fill="none" />
+                        
+                        <!-- Gráfico de linha 2 -->
+                        <path d="M50,250 L150,270 L250,280 L350,260 L450,220 L550,200 L650,180 L750,150" stroke="#38b2ac" stroke-width="3" fill="none" stroke-dasharray="5,5" />
+                        
+                        <!-- Legenda -->
+                        <g transform="translate(650, 350)">
+                            <line x1="-50" y1="0" x2="-20" y2="0" stroke="#4c51bf" stroke-width="3" />
+                            <text x="-15" y="5" font-family="Arial" font-size="12" fill="#4c51bf">Ibovespa</text>
+                            
+                            <line x1="50" y1="0" x2="80" y2="0" stroke="#38b2ac" stroke-width="3" stroke-dasharray="5,5" />
+                            <text x="85" y="5" font-family="Arial" font-size="12" fill="#38b2ac">CDI</text>
+                        </g>
+                    </svg>
+                </div>
+                <div class="search-result-content">
+                    <span class="search-result-category">Investimentos</span>
+                    <h3 class="search-result-title">
+                        <a href="#">Entendendo os Índices de Mercado: Ibovespa, CDI, Selic e Mais</a>
+                    </h3>
+                    <p class="search-result-excerpt">Os índices de mercado são referências importantes para avaliar o desempenho dos seus investimentos. Neste artigo, explicamos os principais índices do mercado brasileiro...</p>
+                    <div class="search-result-meta">
+                        <div class="search-result-author">
+                            <div class="search-result-author-image">
+                                <svg width="100%" height="100%" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="50" cy="50" r="50" fill="#4c51bf" />
+                                    <circle cx="50" cy="40" r="20" fill="#ebf4ff" />
+                                    <path d="M50,45 C35,45 25,60 25,75 L75,75 C75,60 65,45 50,45" fill="#ebf4ff" />
+                                </svg>
+                            </div>
+                            <span>Carlos Silva</span>
+                        </div>
+                        <div class="search-result-date">
+                            <i class="far fa-calendar-alt"></i>
+                            <span>5 de Junho de 2023</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="search-result-card">
+                <div class="search-result-image">
+                    <svg width="100%" height="100%" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Fundo do gráfico -->
+                        <rect width="800" height="400" fill="#f8fafc" />
+                        
+                        <!-- Ícones de moedas -->
+                        <g transform="translate(150, 150)">
+                            <circle cx="0" cy="0" r="80" fill="#fbd38d" stroke="#ed8936" stroke-width="3" />
+                            <text x="0" y="30" font-family="Arial" font-size="60" text-anchor="middle" fill="#ed8936">$</text>
+                        </g>
+                        
+                        <g transform="translate(400, 200)">
+                            <circle cx="0" cy="0" r="100" fill="#c3dafe" stroke="#4c51bf" stroke-width="3" />
+                            <text x="0" y="35" font-family="Arial" font-size="70" text-anchor="middle" fill="#4c51bf">€</text>
+                        </g>
+                        
+                        <g transform="translate(650, 150)">
+                            <circle cx="0" cy="0" r="80" fill="#e6fffa" stroke="#38b2ac" stroke-width="3" />
+                            <text x="0" y="30" font-family="Arial" font-size="60" text-anchor="middle" fill="#38b2ac">£</text>
+                        </g>
+                        
+                        <!-- Setas de conexão -->
+                        <path d="M230,150 L320,200" stroke="#4a5568" stroke-width="2" stroke-dasharray="5,5" />
+                        <path d="M500,200 L570,150" stroke="#4a5568" stroke-width="2" stroke-dasharray="5,5" />
+                    </svg>
+                </div>
+                <div class="search-result-content">
+                    <span class="search-result-category">Investimentos</span>
+                    <h3 class="search-result-title">
+                        <a href="#">Investimentos Internacionais: Como Diversificar Sua Carteira Globalmente</a>
+                    </h3>
+                    <p class="search-result-excerpt">Investir no exterior pode ser uma excelente estratégia para diversificar riscos e buscar oportunidades em mercados mais desenvolvidos. Saiba como começar...</p>
+                    <div class="search-result-meta">
+                        <div class="search-result-author">
+                            <div class="search-result-author-image">
+                                <svg width="100%" height="100%" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="50" cy="50" r="50" fill="#38b2ac" />
+                                    <circle cx="50" cy="40" r="20" fill="#e6fffa" />
+                                    <path d="M50,45 C35,45 25,60 25,75 L75,75 C75,60 65,45 50,45" fill="#e6fffa" />
+                                </svg>
+                            </div>
+                            <span>Ana Oliveira</span>
+                        </div>
+                        <div class="search-result-date">
+                            <i class="far fa-calendar-alt"></i>
+                            <span>20 de Maio de 2023</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="search-result-card">
+                <div class="search-result-image">
+                    <svg width="100%" height="100%" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Fundo do gráfico -->
+                        <rect width="800" height="400" fill="#f8fafc" />
+                        
+                        <!-- Prédios representando FIIs -->
+                        <g transform="translate(100, 300)">
+                            <rect x="-40" y="-150" width="80" height="150" fill="#c3dafe" stroke="#4c51bf" stroke-width="2" />
+                            <rect x="-30" y="-130" width="15" height="20" fill="#4c51bf" />
+                            <rect x="-5" y="-130" width="15" height="20" fill="#4c51bf" />
+                            <rect x="15" y="-130" width="15" height="20" fill="#4c51bf" />
+                            <rect x="-30" y="-100" width="15" height="20" fill="#4c51bf" />
+                            <rect x="-5" y="-100" width="15" height="20" fill="#4c51bf" />
+                            <rect x="15" y="-100" width="15" height="20" fill="#4c51bf" />
+                            <rect x="-30" y="-70" width="15" height="20" fill="#4c51bf" />
+                            <rect x="-5" y="-70" width="15" height="20" fill="#4c51bf" />
+                            <rect x="15" y="-70" width="15" height="20" fill="#4c51bf" />
+                        </g>
+                        
+                        <g transform="translate(250, 300)">
+                            <rect x="-50" y="-200" width="100" height="200" fill="#c3dafe" stroke="#4c51bf" stroke-width="2" />
+                            <rect x="-40" y="-180" width="20" height="25" fill="#4c51bf" />
+                            <rect x="-10" y="-180" width="20" height="25" fill="#4c51bf" />
+                            <rect x="20" y="-180" width="20" height="25" fill="#4c51bf" />
+                            <rect x="-40" y="-145" width="20" height="25" fill="#4c51bf" />
+                            <rect x="-10" y="-145" width="20" height="25" fill="#4c51bf" />
+                            <rect x="20" y="-145" width="20" height="25" fill="#4c51bf" />
+                            <rect x="-40" y="-110" width="20" height="25" fill="#4c51bf" />
+                            <rect x="-10" y="-110" width="20" height="25" fill="#4c51bf" />
+                            <rect x="20" y="-110" width="20" height="25" fill="#4c51bf" />
+                            <rect x="-40" y="-75" width="20" height="25" fill="#4c51bf" />
+                            <rect x="-10" y="-75" width="20" height="25" fill="#4c51bf" />
+                            <rect x="20" y="-75" width="20" height="25" fill="#4c51bf" />
+                        </g>
+                        
+                        <g transform="translate(400, 300)">
+                            <rect x="-30" y="-120" width="60" height="120" fill="#c3dafe" stroke="#4c51bf" stroke-width="2" />
+                            <rect x="-20" y="-100" width="10" height="15" fill="#4c51bf" />
+                            <rect x="-5" y="-100" width="10" height="15" fill="#4c51bf" />
+                            <rect x="10" y="-100" width="10" height="15" fill="#4c51bf" />
+                            <rect x="-20" y="-75" width="10" height="15" fill="#4c51bf" />
+                            <rect x="-5" y="-75" width="10" height="15" fill="#4c51bf" />
+                            <rect x="10" y="-75" width="10" height="15" fill="#4c51bf" />
+                            <rect x="-20" y="-50" width="10" height="15" fill="#4c51bf" />
+                            <rect x="-5" y="-50" width="10" height="15" fill="#4c51bf" />
+                            <rect x="10" y="-50" width="10" height="15" fill="#4c51bf" />
+                        </g>
+                        
+                        <g transform="translate(550, 300)">
+                            <rect x="-45" y="-180" width="90" height="180" fill="#c3dafe" stroke="#4c51bf" stroke-width="2" />
+                            <rect x="-35" y="-160" width="20" height="25" fill="#4c51bf" />
+                            <rect x="-5" y="-160" width="20" height="25" fill="#4c51bf" />
+                            <rect x="25" y="-160" width="20" height="25" fill="#4c51bf" />
+                            <rect x="-35" y="-125" width="20" height="25" fill="#4c51bf" />
+                            <rect x="-5" y="-125" width="20" height="25" fill="#4c51bf" />
+                            <rect x="25" y="-125" width="20" height="25" fill="#4c51bf" />
+                            <rect x="-35" y="-90" width="20" height="25" fill="#4c51bf" />
+                            <rect x="-5" y="-90" width="20" height="25" fill="#4c51bf" />
+                            <rect x="25" y="-90" width="20" height="25" fill="#4c51bf" />
+                            <rect x="-35" y="-55" width="20" height="25" fill="#4c51bf" />
+                            <rect x="-5" y="-55" width="20" height="25" fill="#4c51bf" />
+                            <rect x="25" y="-55" width="20" height="25" fill="#4c51bf" />
+                        </g>
+                        
+                        <g transform="translate(700, 300)">
+                            <rect x="-35" y="-140" width="70" height="140" fill="#c3dafe" stroke="#4c51bf" stroke-width="2" />
+                            <rect x="-25" y="-120" width="15" height="20" fill="#4c51bf" />
+                            <rect x="-5" y="-120" width="15" height="20" fill="#4c51bf" />
+                            <rect x="15" y="-120" width="15" height="20" fill="#4c51bf" />
+                            <rect x="-25" y="-90" width="15" height="20" fill="#4c51bf" />
+                            <rect x="-5" y="-90" width="15" height="20" fill="#4c51bf" />
+                            <rect x="15" y="-90" width="15" height="20" fill="#4c51bf" />
+                            <rect x="-25" y="-60" width="15" height="20" fill="#4c51bf" />
+                            <rect x="-5" y="-60" width="15" height="20" fill="#4c51bf" />
+                            <rect x="15" y="-60" width="15" height="20" fill="#4c51bf" />
+                        </g>
+                        
+                        <!-- Cifrão representando dividendos -->
+                        <g transform="translate(400, 100)">
+                            <circle cx="0" cy="0" r="50" fill="#fbd38d" fill-opacity="0.7" />
+                            <text x="0" y="20" font-family="Arial" font-size="60" text-anchor="middle" fill="#ed8936">$</text>
+                        </g>
+                        
+                        <!-- Setas indicando fluxo de dividendos -->
+                        <path d="M400,150 L250,200" stroke="#ed8936" stroke-width="2" stroke-dasharray="5,5" />
+                        <path d="M400,150 L400,200" stroke="#ed8936" stroke-width="2" stroke-dasharray="5,5" />
+                        <path d="M400,150 L550,200" stroke="#ed8936" stroke-width="2" stroke-dasharray="5,5" />
+                    </svg>
+                </div>
+                <div class="search-result-content">
+                    <span class="search-result-category">Investimentos</span>
+                    <h3 class="search-result-title">
+                        <a href="#">Fundos Imobiliários: Como Investir em Imóveis sem Comprar um Imóvel</a>
+                    </h3>
+                    <p class="search-result-excerpt">Os Fundos de Investimento Imobiliário (FIIs) permitem que você invista no mercado imobiliário com pequenas quantias. Conheça as vantagens e como escolher os melhores fundos...</p>
+                    <div class="search-result-meta">
+                        <div class="search-result-author">
+                            <div class="search-result-author-image">
+                                <svg width="100%" height="100%" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="50" cy="50" r="50" fill="#ed8936" />
+                                    <circle cx="50" cy="40" r="20" fill="#fffaf0" />
+                                    <path d="M50,45 C35,45 25,60 25,75 L75,75 C75,60 65,45 50,45" fill="#fffaf0" />
+                                </svg>
+                            </div>
+                            <span>Roberto Santos</span>
+                        </div>
+                        <div class="search-result-date">
+                            <i class="far fa-calendar-alt"></i>
+                            <span>15 de Maio de 2023</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="search-pagination">
+            <a href="#" class="search-pagination-item active">1</a>
+            <a href="#" class="search-pagination-item">2</a>
+            <a href="#" class="search-pagination-item">3</a>
+            <a href="#" class="search-pagination-item"><i class="fas fa-ellipsis-h"></i></a>
+            <a href="#" class="search-pagination-item">8</a>
+            <a href="#" class="search-pagination-item"><i class="fas fa-chevron-right"></i></a>
+        </div>
+        
+        <div class="search-suggestions">
+            <h3 class="search-suggestions-title">Buscas populares</h3>
+            <div class="search-suggestions-list">
+                <a href="#" class="search-suggestion">Tesouro Direto</a>
+                <a href="#" class="search-suggestion">Ações para iniciantes</a>
+                <a href="#" class="search-suggestion">Fundos Imobiliários</a>
+                <a href="#" class="search-suggestion">Renda Fixa</a>
+                <a href="#" class="search-suggestion">Investimentos no exterior</a>
+                <a href="#" class="search-suggestion">Aposentadoria</a>
+                <a href="#" class="search-suggestion">Dividendos</a>
+            </div>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>FinançasPro</h2>
+                    <p>Seu parceiro para uma vida financeira saudável</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-links-column">
+                        <h3>Páginas</h3>
+                        <ul>
+                            <li><a href="index.html">Início</a></li>
+                            <li><a href="dashboard.html">Dashboard</a></li>
+                            <li><a href="transactions.html">Transações</a></li>
+                            <li><a href="goals.html">Metas</a></li>
+                            <li><a href="reports.html">Relatórios</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-links-column">
+                        <h3>Recursos</h3>
+                        <ul>
+                            <li><a href="blog.html">Blog</a></li>
+                            <li><a href="faq.html">FAQ</a></li>
+                            <li><a href="about.html">Sobre Nós</a></li>
+                            <li><a href="contact.html">Contato</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-links-column">
+                        <h3>Legal</h3>
+                        <ul>
+                            <li><a href="terms.html">Termos de Uso</a></li>
+                            <li><a href="privacy.html">Política de Privacidade</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-social">
+                    <h3>Siga-nos</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 FinançasPro. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Funcionalidade para os filtros de busca
+        document.querySelectorAll('.search-filter').forEach(filter => {
+            filter.addEventListener('click', function() {
+                document.querySelector('.search-filter.active').classList.remove('active');
+                this.classList.add('active');
+                
+                // Aqui seria implementada a filtragem real dos resultados
+                const category = this.textContent.trim();
+                document.querySelector('.search-results-info p').textContent = 
+                    category === 'Todos' 
+                        ? 'Encontrados 8 resultados para "investimentos"' 
+                        : `Encontrados ${category === 'Investimentos' ? '6' : '0'} resultados para "investimentos" na categoria "${category}"`;
+            });
+        });
+        
+        // Funcionalidade para o formulário de busca
+        const searchForm = document.querySelector('.search-form');
+        if (searchForm) {
+            searchForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const searchInput = this.querySelector('.search-input');
+                alert(`Buscando por: ${searchInput.value}`);
+                // Aqui seria implementada a busca real
+            });
+        }
+        
+        // Funcionalidade para a paginação
+        document.querySelectorAll('.search-pagination-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (!this.classList.contains('active')) {
+                    document.querySelector('.search-pagination-item.active').classList.remove('active');
+                    if (!this.querySelector('i')) {
+                        this.classList.add('active');
+                    }
+                    // Aqui seria implementada a navegação real entre páginas
+                    alert(`Navegando para a página ${this.textContent.trim()}`);
+                }
+            });
+        });
+        
+        // Funcionalidade para as sugestões de busca
+        document.querySelectorAll('.search-suggestion').forEach(suggestion => {
+            suggestion.addEventListener('click', function(e) {
+                e.preventDefault();
+                const term = this.textContent.trim();
+                document.querySelector('.search-input').value = term;
+                // Aqui seria implementada a busca real
+                alert(`Buscando por: ${term}`);
+            });
+        });
+    </script>
+</body>
+</html>

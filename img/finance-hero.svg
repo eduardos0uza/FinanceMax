@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <!-- Background -->
+  <rect width="800" height="600" fill="#f0f9ff" opacity="0.3"/>
+  
+  <!-- Dashboard Frame -->
+  <rect x="100" y="100" width="600" height="400" rx="20" ry="20" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+  
+  <!-- Header Bar -->
+  <rect x="100" y="100" width="600" height="60" rx="20" ry="20" fill="#2563eb"/>
+  <text x="130" y="140" font-family="Arial" font-size="24" fill="#ffffff">Dashboard Financeiro</text>
+  
+  <!-- Chart Area -->
+  <rect x="120" y="180" width="350" height="200" rx="10" ry="10" fill="#f9fafb" stroke="#e5e7eb" stroke-width="2"/>
+  
+  <!-- Bar Chart -->
+  <rect x="150" y="300" width="40" height="60" fill="#3b82f6" rx="5" ry="5"/>
+  <rect x="200" y="260" width="40" height="100" fill="#2563eb" rx="5" ry="5"/>
+  <rect x="250" y="220" width="40" height="140" fill="#1e40af" rx="5" ry="5"/>
+  <rect x="300" y="280" width="40" height="80" fill="#3b82f6" rx="5" ry="5"/>
+  <rect x="350" y="240" width="40" height="120" fill="#2563eb" rx="5" ry="5"/>
+  
+  <!-- Chart Labels -->
+  <text x="150" y="380" font-family="Arial" font-size="12" fill="#666">Jan</text>
+  <text x="200" y="380" font-family="Arial" font-size="12" fill="#666">Fev</text>
+  <text x="250" y="380" font-family="Arial" font-size="12" fill="#666">Mar</text>
+  <text x="300" y="380" font-family="Arial" font-size="12" fill="#666">Abr</text>
+  <text x="350" y="380" font-family="Arial" font-size="12" fill="#666">Mai</text>
+  
+  <!-- Chart Title -->
+  <text x="120" y="210" font-family="Arial" font-size="16" font-weight="bold" fill="#333">Receitas Mensais</text>
+  
+  <!-- Sidebar Stats -->
+  <rect x="490" y="180" width="190" height="80" rx="10" ry="10" fill="#f0f7ff" stroke="#e5e7eb" stroke-width="2"/>
+  <text x="510" y="210" font-family="Arial" font-size="16" fill="#333">Saldo Total</text>
+  <text x="510" y="240" font-family="Arial" font-size="22" font-weight="bold" fill="#2563eb">R$ 12.450,00</text>
+  
+  <!-- Expense Card -->
+  <rect x="490" y="280" width="190" height="80" rx="10" ry="10" fill="#fff1f2" stroke="#e5e7eb" stroke-width="2"/>
+  <text x="510" y="310" font-family="Arial" font-size="16" fill="#333">Despesas</text>
+  <text x="510" y="340" font-family="Arial" font-size="22" font-weight="bold" fill="#ef4444">R$ 3.280,00</text>
+  
+  <!-- Income Card -->
+  <rect x="490" y="380" width="190" height="80" rx="10" ry="10" fill="#ecfdf5" stroke="#e5e7eb" stroke-width="2"/>
+  <text x="510" y="410" font-family="Arial" font-size="16" fill="#333">Receitas</text>
+  <text x="510" y="440" font-family="Arial" font-size="22" font-weight="bold" fill="#10b981">R$ 5.730,00</text>
+  
+  <!-- Pie Chart -->
+  <circle cx="250" y="450" r="40" fill="none" stroke="#e5e7eb" stroke-width="2"/>
+  <path d="M 250 450 L 250 410 A 40 40 0 0 1 285 435 Z" fill="#3b82f6"/>
+  <path d="M 250 450 L 285 435 A 40 40 0 0 1 265 485 Z" fill="#10b981"/>
+  <path d="M 250 450 L 265 485 A 40 40 0 0 1 215 475 Z" fill="#f59e0b"/>
+  <path d="M 250 450 L 215 475 A 40 40 0 0 1 250 410 Z" fill="#ef4444"/>
+  
+  <!-- Pie Chart Legend -->
+  <rect x="320" y="420" width="10" height="10" fill="#3b82f6"/>
+  <text x="340" y="430" font-family="Arial" font-size="12" fill="#666">Moradia (35%)</text>
+  
+  <rect x="320" y="440" width="10" height="10" fill="#10b981"/>
+  <text x="340" y="450" font-family="Arial" font-size="12" fill="#666">Alimentação (25%)</text>
+  
+  <rect x="320" y="460" width="10" height="10" fill="#f59e0b"/>
+  <text x="340" y="470" font-family="Arial" font-size="12" fill="#666">Transporte (20%)</text>
+  
+  <rect x="320" y="480" width="10" height="10" fill="#ef4444"/>
+  <text x="340" y="490" font-family="Arial" font-size="12" fill="#666">Outros (20%)</text>
+  
+  <!-- Decorative Elements -->
+  <circle cx="130" y="130" r="10" fill="#ffffff"/>
+  <circle cx="160" y="130" r="10" fill="#ffffff"/>
+  <circle cx="190" y="130" r="10" fill="#ffffff"/>
+</svg>

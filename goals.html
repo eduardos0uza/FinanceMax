@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metas Financeiras - FinançasPro</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos específicos para a página de metas */
+        .goals-page {
+            padding: 40px 0;
+        }
+        
+        .goals-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .goals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .goal-card {
+            background-color: var(--background-white);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        
+        .goal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .goal-header {
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            position: relative;
+        }
+        
+        .goal-title {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+        
+        .goal-subtitle {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .goal-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        .goal-body {
+            padding: 20px;
+        }
+        
+        .goal-amount {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .goal-amount-label {
+            font-weight: 500;
+            color: var(--text-color);
+        }
+        
+        .goal-amount-value {
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .goal-progress {
+            margin-bottom: 15px;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: var(--border-color);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            border-radius: 5px;
+            background: linear-gradient(90deg, var(--primary-color) 0%, var(--accent-color) 100%);
+        }
+        
+        .progress-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .goal-date {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .goal-date-label {
+            color: var(--text-light);
+        }
+        
+        .goal-date-value {
+            font-weight: 500;
+            color: var(--text-color);
+        }
+        
+        .goal-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .goal-actions .btn {
+            flex: 1;
+            font-size: 0.9rem;
+            padding: 8px 15px;
+        }
+        
+        .add-goal-card {
+            background-color: rgba(37, 99, 235, 0.05);
+            border: 2px dashed var(--primary-color);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            height: 100%;
+        }
+        
+        .add-goal-card:hover {
+            background-color: rgba(37, 99, 235, 0.1);
+            transform: translateY(-5px);
+        }
+        
+        .add-goal-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: rgba(37, 99, 235, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .add-goal-text {
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+        
+        .goal-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: var(--background-white);
+            border-radius: 10px;
+            width: 100%;
+            max-width: 500px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 500;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-select {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 1rem;
+            background-color: var(--background-white);
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 30px;
+        }
+        
+        .goal-deposit-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        @media (max-width: 768px) {
+            .goals-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .goals-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-chart-line"></i> FinançasPro</h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="transactions.html">Transações</a></li>
+                    <li><a href="goals.html" class="active">Metas</a></li>
+                    <li><a href="reports.html">Relatórios</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <a href="#" class="btn btn-outline"><i class="fas fa-user"></i> Minha Conta</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="goals-page">
+        <div class="container">
+            <div class="goals-header">
+                <h2 class="section-title">Minhas Metas Financeiras</h2>
+                <button id="addGoalBtn" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Nova Meta
+                </button>
+            </div>
+            
+            <div class="goals-grid">
+                <!-- Meta 1: Viagem -->
+                <div class="goal-card">
+                    <div class="goal-header">
+                        <h3 class="goal-title">Viagem para Europa</h3>
+                        <p class="goal-subtitle">Férias dos sonhos</p>
+                        <div class="goal-icon">
+                            <i class="fas fa-plane"></i>
+                        </div>
+                    </div>
+                    <div class="goal-body">
+                        <div class="goal-amount">
+                            <span class="goal-amount-label">Meta:</span>
+                            <span class="goal-amount-value">R$ 15.000,00</span>
+                        </div>
+                        
+                        <div class="goal-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 40%"></div>
+                            </div>
+                            <div class="progress-stats">
+                                <span>R$ 6.000,00 economizados</span>
+                                <span>40% concluído</span>
+                            </div>
+                        </div>
+                        
+                        <div class="goal-date">
+                            <span class="goal-date-label">Data limite:</span>
+                            <span class="goal-date-value">15/12/2023</span>
+                        </div>
+                        
+                        <div class="goal-actions">
+                            <button class="btn btn-outline deposit-btn" data-id="1">
+                                <i class="fas fa-plus"></i> Depositar
+                            </button>
+                            <button class="btn btn-outline edit-goal" data-id="1">
+                                <i class="fas fa-edit"></i> Editar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Meta 2: Carro -->
+                <div class="goal-card">
+                    <div class="goal-header">
+                        <h3 class="goal-title">Comprar um Carro</h3>
+                        <p class="goal-subtitle">Veículo próprio</p>
+                        <div class="goal-icon">
+                            <i class="fas fa-car"></i>
+                        </div>
+                    </div>
+                    <div class="goal-body">
+                        <div class="goal-amount">
+                            <span class="goal-amount-label">Meta:</span>
+                            <span class="goal-amount-value">R$ 30.000,00</span>
+                        </div>
+                        
+                        <div class="goal-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 25%"></div>
+                            </div>
+                            <div class="progress-stats">
+                                <span>R$ 7.500,00 economizados</span>
+                                <span>25% concluído</span>
+                            </div>
+                        </div>
+                        
+                        <div class="goal-date">
+                            <span class="goal-date-label">Data limite:</span>
+                            <span class="goal-date-value">30/06/2024</span>
+                        </div>
+                        
+                        <div class="goal-actions">
+                            <button class="btn btn-outline deposit-btn" data-id="2">
+                                <i class="fas fa-plus"></i> Depositar
+                            </button>
+                            <button class="btn btn-outline edit-goal" data-id="2">
+                                <i class="fas fa-edit"></i> Editar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Meta 3: Reserva de Emergência -->
+                <div class="goal-card">
+                    <div class="goal-header">
+                        <h3 class="goal-title">Reserva de Emergência</h3>
+                        <p class="goal-subtitle">Segurança financeira</p>
+                        <div class="goal-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                    </div>
+                    <div class="goal-body">
+                        <div class="goal-amount">
+                            <span class="goal-amount-label">Meta:</span>
+                            <span class="goal-amount-value">R$ 20.000,00</span>
+                        </div>
+                        
+                        <div class="goal-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 65%"></div>
+                            </div>
+                            <div class="progress-stats">
+                                <span>R$ 13.000,00 economizados</span>
+                                <span>65% concluído</span>
+                            </div>
+                        </div>
+                        
+                        <div class="goal-date">
+                            <span class="goal-date-label">Data limite:</span>
+                            <span class="goal-date-value">Contínuo</span>
+                        </div>
+                        
+                        <div class="goal-actions">
+                            <button class="btn btn-outline deposit-btn" data-id="3">
+                                <i class="fas fa-plus"></i> Depositar
+                            </button>
+                            <button class="btn btn-outline edit-goal" data-id="3">
+                                <i class="fas fa-edit"></i> Editar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cartão para adicionar nova meta -->
+                <div class="add-goal-card" id="addGoalCard">
+                    <div class="add-goal-icon">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <span class="add-goal-text">Adicionar Nova Meta</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Modal para adicionar/editar meta -->
+    <div class="goal-modal" id="goalModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Nova Meta Financeira</h3>
+                <button class="close-modal" id="closeGoalModal">&times;</button>
+            </div>
+            
+            <form id="goalForm">
+                <div class="form-group">
+                    <label class="form-label" for="goalName">Nome da Meta</label>
+                    <input type="text" class="form-input" id="goalName" placeholder="Ex: Viagem, Carro, etc." required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="goalDescription">Descrição (opcional)</label>
+                    <input type="text" class="form-input" id="goalDescription" placeholder="Breve descrição da sua meta">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="goalAmount">Valor da Meta (R$)</label>
+                    <input type="number" class="form-input" id="goalAmount" step="0.01" min="0.01" placeholder="0,00" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="goalCurrentAmount">Valor Atual (R$)</label>
+                    <input type="number" class="form-input" id="goalCurrentAmount" step="0.01" min="0" placeholder="0,00" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="goalDate">Data Limite</label>
+                    <input type="date" class="form-input" id="goalDate">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="goalIcon">Ícone</label>
+                    <select class="form-select" id="goalIcon" required>
+                        <option value="plane">✈️ Viagem</option>
+                        <option value="car">🚗 Carro</option>
+                        <option value="home">🏠 Casa</option>
+                        <option value="graduation-cap">🎓 Educação</option>
+                        <option value="shield-alt">🛡️ Reserva de Emergência</option>
+                        <option value="laptop">💻 Tecnologia</option>
+                        <option value="gift">🎁 Presente</option>
+                        <option value="piggy-bank">🐷 Poupança</option>
+                        <option value="chart-line">📈 Investimento</option>
+                        <option value="heart">❤️ Saúde</option>
+                    </select>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" id="cancelGoal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Modal para depositar em uma meta -->
+    <div class="goal-deposit-modal" id="depositModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Depositar na Meta</h3>
+                <button class="close-modal" id="closeDepositModal">&times;</button>
+            </div>
+            
+            <form id="depositForm">
+                <div class="form-group">
+                    <label class="form-label" for="depositAmount">Valor do Depósito (R$)</label>
+                    <input type="number" class="form-input" id="depositAmount" step="0.01" min="0.01" placeholder="0,00" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="depositDate">Data</label>
+                    <input type="date" class="form-input" id="depositDate" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="depositNote">Observação (opcional)</label>
+                    <input type="text" class="form-input" id="depositNote" placeholder="Ex: Economia do mês">
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" id="cancelDeposit">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Depositar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <h3><i class="fas fa-chart-line"></i> FinançasPro</h3>
+                    <p>Sua plataforma completa para gestão financeira pessoal e familiar.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="features.html">Recursos</a></li>
+                        <li><a href="pricing.html">Planos</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Suporte</h4>
+                    <ul>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="contact.html">Contato</a></li>
+                        <li><a href="privacy.html">Privacidade</a></li>
+                        <li><a href="terms.html">Termos de Uso</a></li>
+                    </ul>
+                </div>
+                <div class="footer-newsletter">
+                    <h4>Fique por dentro</h4>
+                    <p>Receba dicas financeiras e novidades do FinançasPro</p>
+                    <form>
+                        <input type="email" placeholder="Seu e-mail">
+                        <button type="submit" class="btn btn-primary">Inscrever</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 FinançasPro. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Modal de meta
+            const goalModal = document.getElementById('goalModal');
+            const addGoalBtn = document.getElementById('addGoalBtn');
+            const addGoalCard = document.getElementById('addGoalCard');
+            const closeGoalModal = document.getElementById('closeGoalModal');
+            const cancelGoal = document.getElementById('cancelGoal');
+            
+            // Modal de depósito
+            const depositModal = document.getElementById('depositModal');
+            const depositBtns = document.querySelectorAll('.deposit-btn');
+            const closeDepositModal = document.getElementById('closeDepositModal');
+            const cancelDeposit = document.getElementById('cancelDeposit');
+            
+            // Abrir modal de meta
+            function openGoalModal() {
+                goalModal.style.display = 'flex';
+                document.body.style.overflow = 'hidden'; // Impedir rolagem
+                document.getElementById('goalForm').reset();
+                document.querySelector('.modal-title').textContent = 'Nova Meta Financeira';
+                
+                // Definir data atual
+                const today = new Date();
+                const year = today.getFullYear();
+                const month = String(today.getMonth() + 1).padStart(2, '0');
+                const day = String(today.getDate()).padStart(2, '0');
+                document.getElementById('goalDate').value = `${year}-${month}-${day}`;
+            }
+            
+            addGoalBtn.addEventListener('click', openGoalModal);
+            addGoalCard.addEventListener('click', openGoalModal);
+            
+            // Fechar modal de meta
+            function closeGoalModalFunc() {
+                goalModal.style.display = 'none';
+                document.body.style.overflow = 'auto'; // Permitir rolagem
+            }
+            
+            closeGoalModal.addEventListener('click', closeGoalModalFunc);
+            cancelGoal.addEventListener('click', closeGoalModalFunc);
+            
+            // Fechar modal ao clicar fora
+            goalModal.addEventListener('click', function(e) {
+                if (e.target === goalModal) {
+                    closeGoalModalFunc();
+                }
+            });
+            
+            // Abrir modal de depósito
+            depositBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const goalId = this.getAttribute('data-id');
+                    // Aqui você poderia carregar informações da meta pelo ID
+                    depositModal.style.display = 'flex';
+                    document.body.style.overflow = 'hidden';
+                    
+                    // Definir data atual
+                    const today = new Date();
+                    const year = today.getFullYear();
+                    const month = String(today.getMonth() + 1).padStart(2, '0');
+                    const day = String(today.getDate()).padStart(2, '0');
+                    document.getElementById('depositDate').value = `${year}-${month}-${day}`;
+                });
+            });
+            
+            // Fechar modal de depósito
+            function closeDepositModalFunc() {
+                depositModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+            
+            closeDepositModal.addEventListener('click', closeDepositModalFunc);
+            cancelDeposit.addEventListener('click', closeDepositModalFunc);
+            
+            // Fechar modal ao clicar fora
+            depositModal.addEventListener('click', function(e) {
+                if (e.target === depositModal) {
+                    closeDepositModalFunc();
+                }
+            });
+            
+            // Editar meta
+            const editButtons = document.querySelectorAll('.edit-goal');
+            
+            editButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const goalId = this.getAttribute('data-id');
+                    // Aqui você buscaria os dados da meta pelo ID
+                    // e preencheria o formulário
+                    
+                    // Exemplo simulado:
+                    document.querySelector('.modal-title').textContent = 'Editar Meta Financeira';
+                    goalModal.style.display = 'flex';
+                    document.body.style.overflow = 'hidden';
+                    
+                    // Simulação de preenchimento do formulário
+                    if (goalId === '1') {
+                        document.getElementById('goalName').value = 'Viagem para Europa';
+                        document.getElementById('goalDescription').value = 'Férias dos sonhos';
+                        document.getElementById('goalAmount').value = '15000';
+                        document.getElementById('goalCurrentAmount').value = '6000';
+                        document.getElementById('goalDate').value = '2023-12-15';
+                        document.getElementById('goalIcon').value = 'plane';
+                    } else if (goalId === '2') {
+                        document.getElementById('goalName').value = 'Comprar um Carro';
+                        document.getElementById('goalDescription').value = 'Veículo próprio';
+                        document.getElementById('goalAmount').value = '30000';
+                        document.getElementById('goalCurrentAmount').value = '7500';
+                        document.getElementById('goalDate').value = '2024-06-30';
+                        document.getElementById('goalIcon').value = 'car';
+                    } else if (goalId === '3') {
+                        document.getElementById('goalName').value = 'Reserva de Emergência';
+                        document.getElementById('goalDescription').value = 'Segurança financeira';
+                        document.getElementById('goalAmount').value = '20000';
+                        document.getElementById('goalCurrentAmount').value = '13000';
+                        document.getElementById('goalDate').value = '';
+                        document.getElementById('goalIcon').value = 'shield-alt';
+                    }
+                });
+            });
+            
+            // Envio do formulário de meta
+            const goalForm = document.getElementById('goalForm');
+            
+            goalForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Coletar dados do formulário
+                const formData = {
+                    name: document.getElementById('goalName').value,
+                    description: document.getElementById('goalDescription').value,
+                    amount: document.getElementById('goalAmount').value,
+                    currentAmount: document.getElementById('goalCurrentAmount').value,
+                    date: document.getElementById('goalDate').value,
+                    icon: document.getElementById('goalIcon').value
+                };
+                
+                // Em um caso real, você enviaria esses dados para o servidor
+                console.log('Dados da meta:', formData);
+                
+                // Fechar modal
+                closeGoalModalFunc();
+                
+                // Simulação de adição/edição
+                alert('Meta salva com sucesso!');
+            });
+            
+            // Envio do formulário de depósito
+            const depositForm = document.getElementById('depositForm');
+            
+            depositForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Coletar dados do formulário
+                const formData = {
+                    amount: document.getElementById('depositAmount').value,
+                    date: document.getElementById('depositDate').value,
+                    note: document.getElementById('depositNote').value
+                };
+                
+                // Em um caso real, você enviaria esses dados para o servidor
+                console.log('Dados do depósito:', formData);
+                
+                // Fechar modal
+                closeDepositModalFunc();
+                
+                // Simulação de depósito
+                alert('Depósito realizado com sucesso!');
+            });
+        });
+    </script>
+</body>
+</html>

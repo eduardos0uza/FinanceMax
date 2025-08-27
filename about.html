@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Nós - FinançasPro</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos específicos para a página Sobre Nós */
+        .about-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .about-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .about-title {
+            font-size: 2.5rem;
+            color: var(--text-color);
+            margin-bottom: 15px;
+        }
+        
+        .about-subtitle {
+            color: var(--text-light);
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .about-section {
+            margin-bottom: 80px;
+        }
+        
+        .about-section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .about-section-title {
+            font-size: 1.8rem;
+            color: var(--text-color);
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .about-story {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .about-story-content {
+            line-height: 1.8;
+        }
+        
+        .about-story-content p {
+            margin-bottom: 20px;
+            color: var(--text-color);
+        }
+        
+        .about-story-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .about-story-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .about-mission-vision {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .mission-card, .vision-card {
+            background-color: var(--background-white);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        
+        .mission-card h3, .vision-card h3 {
+            font-size: 1.5rem;
+            color: var(--text-color);
+            margin-bottom: 15px;
+        }
+        
+        .mission-card p, .vision-card p {
+            color: var(--text-color);
+            line-height: 1.7;
+        }
+        
+        .mission-card i, .vision-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .about-values {
+            margin-top: 60px;
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+        
+        .value-card {
+            background-color: var(--background-white);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .value-card i {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .value-card h3 {
+            font-size: 1.3rem;
+            color: var(--text-color);
+            margin-bottom: 10px;
+        }
+        
+        .value-card p {
+            color: var(--text-light);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+        
+        .about-team {
+            text-align: center;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .team-member {
+            background-color: var(--background-white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-5px);
+        }
+        
+        .team-member-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .team-member-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .team-member-info {
+            padding: 20px;
+        }
+        
+        .team-member-name {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            margin-bottom: 5px;
+        }
+        
+        .team-member-position {
+            color: var(--primary-color);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        
+        .team-member-bio {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+        
+        .team-social {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .team-social a {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: var(--background-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-color);
+            transition: all 0.3s ease;
+        }
+        
+        .team-social a:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .about-timeline {
+            margin-top: 60px;
+            position: relative;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: var(--border-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: var(--primary-color);
+            border: 4px solid white;
+            border-radius: 50%;
+            top: 15px;
+            z-index: 1;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-item:nth-child(odd)::after {
+            right: -14px;
+        }
+        
+        .timeline-item:nth-child(even)::after {
+            left: -14px;
+        }
+        
+        .timeline-content {
+            padding: 20px;
+            background-color: var(--background-white);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+        
+        .timeline-year {
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .timeline-title {
+            font-size: 1.1rem;
+            color: var(--text-color);
+            margin-bottom: 10px;
+        }
+        
+        .timeline-text {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+        
+        .about-cta {
+            background-color: var(--background-light);
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .about-cta-title {
+            font-size: 1.8rem;
+            color: var(--text-color);
+            margin-bottom: 15px;
+        }
+        
+        .about-cta-text {
+            color: var(--text-light);
+            margin-bottom: 25px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+        
+        .about-cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .back-to-home {
+            display: flex;
+            align-items: center;
+            color: var(--text-color);
+            text-decoration: none;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        
+        .back-to-home i {
+            margin-right: 8px;
+        }
+        
+        .back-to-home:hover {
+            color: var(--primary-color);
+        }
+        
+        @media (max-width: 992px) {
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .about-story {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-mission-vision {
+                grid-template-columns: 1fr;
+            }
+            
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item:nth-child(odd) {
+                text-align: left;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-item:nth-child(odd)::after {
+                left: 15px;
+                right: auto;
+            }
+            
+            .timeline-item:nth-child(even)::after {
+                left: 15px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-cta-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="about-container">
+        <a href="index.html" class="back-to-home">
+            <i class="fas fa-arrow-left"></i> Voltar para o Início
+        </a>
+        
+        <div class="about-header">
+            <h1 class="about-title">Sobre o FinançasPro</h1>
+            <p class="about-subtitle">Transformando a maneira como as pessoas gerenciam suas finanças desde 2018, com soluções inovadoras e foco na educação financeira.</p>
+        </div>
+        
+        <div class="about-section">
+            <div class="about-story">
+                <div class="about-story-content">
+                    <h2 class="about-section-title">Nossa História</h2>
+                    <p>O FinançasPro nasceu da frustração de seus fundadores com as ferramentas financeiras disponíveis no mercado. Em 2018, três amigos - Carlos, Ana e Roberto - decidiram criar uma solução que realmente ajudasse as pessoas a tomarem controle de suas finanças de forma simples e eficaz.</p>
+                    <p>Começando como um pequeno projeto em um apartamento em São Paulo, o FinançasPro rapidamente ganhou tração entre usuários que buscavam uma alternativa às planilhas complexas e aplicativos financeiros limitados. Nossa abordagem centrada no usuário e foco em educação financeira nos diferenciou desde o início.</p>
+                    <p>Hoje, com mais de 500 mil usuários em todo o Brasil, continuamos com a mesma missão: democratizar o acesso à educação financeira e fornecer ferramentas que realmente ajudem as pessoas a alcançarem seus objetivos financeiros.</p>
+                </div>
+                <div class="about-story-image">
+                    <svg width="100%" height="100%" viewBox="0 0 500 350" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Fundo do escritório -->
+                        <rect width="500" height="350" fill="#f5f7fa" />
+                        
+                        <!-- Janela -->
+                        <rect x="320" y="50" width="150" height="200" fill="#a0d2eb" />
+                        <line x1="395" y1="50" x2="395" y2="250" stroke="#ffffff" stroke-width="3" />
+                        <line x1="320" y1="150" x2="470" y2="150" stroke="#ffffff" stroke-width="3" />
+                        
+                        <!-- Mesa -->
+                        <rect x="50" y="180" width="250" height="10" fill="#8b5a2b" />
+                        <rect x="60" y="190" width="230" height="60" fill="#a67c52" />
+                        
+                        <!-- Computador -->
+                        <rect x="100" y="120" width="150" height="90" fill="#2d3748" />
+                        <rect x="110" y="130" width="130" height="70" fill="#4299e1" />
+                        <rect x="160" y="250" width="30" height="10" fill="#2d3748" />
+                        <rect x="145" y="260" width="60" height="5" fill="#2d3748" />
+                        
+                        <!-- Gráfico na tela -->
+                        <polyline points="120,180 140,160 160,170 180,140 200,150 220,130" stroke="#38b2ac" stroke-width="3" fill="none" />
+                        <circle cx="120" cy="180" r="3" fill="#38b2ac" />
+                        <circle cx="140" cy="160" r="3" fill="#38b2ac" />
+                        <circle cx="160" cy="170" r="3" fill="#38b2ac" />
+                        <circle cx="180" cy="140" r="3" fill="#38b2ac" />
+                        <circle cx="200" cy="150" r="3" fill="#38b2ac" />
+                        <circle cx="220" cy="130" r="3" fill="#38b2ac" />
+                        
+                        <!-- Pessoa 1 -->
+                        <circle cx="175" cy="90" r="20" fill="#ecc94b" /> <!-- Cabeça -->
+                        <rect x="165" y="110" width="20" height="40" fill="#3182ce" /> <!-- Corpo -->
+                        
+                        <!-- Pessoa 2 -->
+                        <circle cx="250" cy="100" r="18" fill="#ed8936" /> <!-- Cabeça -->
+                        <rect x="240" y="118" width="20" height="35" fill="#38a169" /> <!-- Corpo -->
+                        
+                        <!-- Pessoa 3 -->
+                        <circle cx="100" cy="95" r="19" fill="#b794f4" /> <!-- Cabeça -->
+                        <rect x="90" y="114" width="20" height="38" fill="#e53e3e" /> <!-- Corpo -->
+                        
+                        <!-- Planta -->
+                        <rect x="40" y="150" width="30" height="30" fill="#805ad5" />
+                        <path d="M55,120 C40,140 45,150 55,150 C65,150 70,140 55,120" fill="#48bb78" />
+                        <path d="M55,120 C70,140 65,150 55,150 C45,150 40,140 55,120" fill="#48bb78" />
+                        <path d="M55,110 C45,130 50,150 55,150 C60,150 65,130 55,110" fill="#38a169" />
+                        
+                        <!-- Logo FinançasPro na parede -->
+                        <rect x="280" y="80" width="120" height="40" rx="5" fill="#4c51bf" />
+                        <text x="290" y="105" font-family="Arial" font-size="14" font-weight="bold" fill="white">FinançasPro</text>
+                        <circle cx="310" cy="90" r="5" fill="#38b2ac" />
+                        
+                        <!-- Quadro na parede -->
+                        <rect x="50" y="50" width="80" height="60" fill="#f6ad55" />
+                        <rect x="55" y="55" width="70" height="50" fill="#faf089" />
+                        <path d="M70,80 C80,65 90,90 110,75" stroke="#805ad5" stroke-width="2" fill="none" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+        
+        <div class="about-section">
+            <h2 class="about-section-title">Nossa Missão e Visão</h2>
+            <div class="about-mission-vision">
+                <div class="mission-card">
+                    <i class="fas fa-bullseye"></i>
+                    <h3>Missão</h3>
+                    <p>Capacitar pessoas e empresas a tomarem decisões financeiras inteligentes através de ferramentas simples, educação acessível e insights personalizados, promovendo independência financeira e bem-estar.</p>
+                </div>
+                <div class="vision-card">
+                    <i class="fas fa-eye"></i>
+                    <h3>Visão</h3>
+                    <p>Ser a plataforma financeira mais confiável e acessível do Brasil, transformando a relação das pessoas com o dinheiro e contribuindo para uma sociedade financeiramente mais educada e próspera.</p>
+                </div>
+            </div>
+            
+            <div class="about-values">
+                <h2 class="about-section-title">Nossos Valores</h2>
+                <div class="values-grid">
+                    <div class="value-card">
+                        <i class="fas fa-lock"></i>
+                        <h3>Segurança</h3>
+                        <p>Protegemos seus dados financeiros com os mais altos padrões de segurança e privacidade, garantindo total confidencialidade.</p>
+                    </div>
+                    <div class="value-card">
+                        <i class="fas fa-lightbulb"></i>
+                        <h3>Inovação</h3>
+                        <p>Buscamos constantemente novas soluções e tecnologias para melhorar a experiência financeira dos nossos usuários.</p>
+                    </div>
+                    <div class="value-card">
+                        <i class="fas fa-hands-helping"></i>
+                        <h3>Acessibilidade</h3>
+                        <p>Acreditamos que ferramentas financeiras de qualidade devem ser acessíveis a todos, independentemente de conhecimento prévio ou condição financeira.</p>
+                    </div>
+                    <div class="value-card">
+                        <i class="fas fa-book-reader"></i>
+                        <h3>Educação</h3>
+                        <p>Comprometidos em fornecer conhecimento financeiro prático e aplicável para transformar hábitos e construir um futuro financeiro sólido.</p>
+                    </div>
+                    <div class="value-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Transparência</h3>
+                        <p>Operamos com total clareza em nossas práticas, políticas e comunicações, construindo relacionamentos baseados em confiança.</p>
+                    </div>
+                    <div class="value-card">
+                        <i class="fas fa-users"></i>
+                        <h3>Comunidade</h3>
+                        <p>Fomentamos uma comunidade colaborativa onde usuários podem compartilhar experiências e aprender uns com os outros.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="about-section">
+            <div class="about-team">
+                <h2 class="about-section-title">Nossa Equipe</h2>
+                <p>Conheça os talentos por trás do FinançasPro, uma equipe diversificada e apaixonada por transformar a educação financeira no Brasil.</p>
+                
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="team-member-image">
+                            <svg width="100%" height="100%" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="200" height="200" fill="#4c51bf" />
+                                <circle cx="100" cy="80" r="40" fill="#ecc94b" />
+                                <rect x="60" y="120" width="80" height="80" fill="#3182ce" />
+                                <path d="M100,80 C80,80 60,100 60,120 L140,120 C140,100 120,80 100,80" fill="#ecc94b" />
+                            </svg>
+                        </div>
+                        <div class="team-member-info">
+                            <h3 class="team-member-name">Carlos Silva</h3>
+                            <p class="team-member-position">CEO & Co-fundador</p>
+                            <p class="team-member-bio">Ex-consultor financeiro com mais de 15 anos de experiência no mercado. Apaixonado por democratizar o acesso à educação financeira.</p>
+                            <div class="team-social">
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="team-member-image">
+                            <svg width="100%" height="100%" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="200" height="200" fill="#805ad5" />
+                                <circle cx="100" cy="80" r="40" fill="#fed7d7" />
+                                <rect x="60" y="120" width="80" height="80" fill="#38a169" />
+                                <path d="M100,80 C80,80 60,100 60,120 L140,120 C140,100 120,80 100,80" fill="#fed7d7" />
+                            </svg>
+                        </div>
+                        <div class="team-member-info">
+                            <h3 class="team-member-name">Ana Oliveira</h3>
+                            <p class="team-member-position">CTO & Co-fundadora</p>
+                            <p class="team-member-bio">Engenheira de software com especialização em segurança de dados. Lidera o desenvolvimento de todas as soluções tecnológicas.</p>
+                            <div class="team-social">
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="team-member-image">
+                            <svg width="100%" height="100%" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="200" height="200" fill="#e53e3e" />
+                                <circle cx="100" cy="80" r="40" fill="#fefcbf" />
+                                <rect x="60" y="120" width="80" height="80" fill="#2c5282" />
+                                <path d="M100,80 C80,80 60,100 60,120 L140,120 C140,100 120,80 100,80" fill="#fefcbf" />
+                            </svg>
+                        </div>
+                        <div class="team-member-info">
+                            <h3 class="team-member-name">Roberto Santos</h3>
+                            <p class="team-member-position">CFO & Co-fundador</p>
+                            <p class="team-member-bio">Economista com MBA em Finanças. Responsável pela estratégia financeira e parcerias estratégicas da empresa.</p>
+                            <div class="team-social">
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="team-member-image">
+                            <svg width="100%" height="100%" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="200" height="200" fill="#38b2ac" />
+                                <circle cx="100" cy="80" r="40" fill="#fbd38d" />
+                                <rect x="60" y="120" width="80" height="80" fill="#744210" />
+                                <path d="M100,80 C80,80 60,100 60,120 L140,120 C140,100 120,80 100,80" fill="#fbd38d" />
+                            </svg>
+                        </div>
+                        <div class="team-member-info">
+                            <h3 class="team-member-name">Juliana Costa</h3>
+                            <p class="team-member-position">Diretora de Educação</p>
+                            <p class="team-member-bio">Especialista em educação financeira com experiência em desenvolvimento de conteúdo educacional acessível e prático.</p>
+                            <div class="team-social">
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fab fa-youtube"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="about-section">
+            <h2 class="about-section-title">Nossa Trajetória</h2>
+            <div class="about-timeline">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-year">2018</div>
+                            <h3 class="timeline-title">Fundação</h3>
+                            <p class="timeline-text">Lançamento da primeira versão beta do FinançasPro com funcionalidades básicas de controle financeiro.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-year">2019</div>
+                            <h3 class="timeline-title">Primeira Rodada de Investimento</h3>
+                            <p class="timeline-text">Captação de R$ 2 milhões em investimento seed para expansão da equipe e desenvolvimento de novas funcionalidades.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-year">2020</div>
+                            <h3 class="timeline-title">Lançamento do App Mobile</h3>
+                            <p class="timeline-text">Expansão para plataformas móveis com aplicativos para iOS e Android, alcançando 100 mil usuários.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-year">2021</div>
+                            <h3 class="timeline-title">Plataforma de Educação Financeira</h3>
+                            <p class="timeline-text">Lançamento do FinançasPro Academy, com cursos gratuitos e premium sobre educação financeira.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-year">2022</div>
+                            <h3 class="timeline-title">Prêmio de Inovação</h3>
+                            <p class="timeline-text">Reconhecimento como a melhor fintech de educação financeira do Brasil pela Associação Brasileira de Fintechs.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-year">2023</div>
+                            <h3 class="timeline-title">Expansão Internacional</h3>
+                            <p class="timeline-text">Início das operações em Portugal e outros países da América Latina, ultrapassando 500 mil usuários.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="about-cta">
+            <h2 class="about-cta-title">Junte-se a Nós</h2>
+            <p class="about-cta-text">Faça parte da revolução financeira e comece a transformar sua relação com o dinheiro hoje mesmo. O FinançasPro oferece ferramentas poderosas e educação financeira de qualidade para ajudar você a alcançar seus objetivos.</p>
+            <div class="about-cta-buttons">
+                <a href="register.html" class="btn btn-primary">Criar Conta Grátis</a>
+                <a href="contact.html" class="btn btn-outline">Fale Conosco</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

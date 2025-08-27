@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações - FinançasPro</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos específicos para a página de configurações */
+        .settings-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .settings-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .settings-title {
+            font-size: 1.8rem;
+            color: var(--text-color);
+            margin: 0;
+        }
+        
+        .settings-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 30px;
+        }
+        
+        .settings-sidebar {
+            background-color: var(--background-white);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            padding: 20px;
+            height: fit-content;
+        }
+        
+        .settings-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .settings-nav-item {
+            margin-bottom: 5px;
+        }
+        
+        .settings-nav-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border-radius: 5px;
+            color: var(--text-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .settings-nav-link:hover {
+            background-color: var(--background-light);
+        }
+        
+        .settings-nav-link.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .settings-nav-link i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .settings-content {
+            background-color: var(--background-white);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            padding: 30px;
+        }
+        
+        .settings-section {
+            display: none;
+        }
+        
+        .settings-section.active {
+            display: block;
+        }
+        
+        .settings-section-title {
+            font-size: 1.5rem;
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: var(--text-color);
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+            outline: none;
+        }
+        
+        .form-select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 1rem;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23333' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 12px;
+        }
+        
+        .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+            outline: none;
+        }
+        
+        .form-checkbox {
+            display: flex;
+            align-items: center;
+        }
+        
+        .form-checkbox input {
+            margin-right: 10px;
+        }
+        
+        .form-help {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 5px;
+        }
+        
+        .settings-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .btn-cancel {
+            background-color: var(--background-light);
+            color: var(--text-color);
+        }
+        
+        .btn-cancel:hover {
+            background-color: #e5e5e5;
+        }
+        
+        .notification-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+        
+        .notification-info {
+            flex: 1;
+        }
+        
+        .notification-title {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .notification-desc {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .toggle-slider {
+            background-color: var(--primary-color);
+        }
+        
+        input:checked + .toggle-slider:before {
+            transform: translateX(26px);
+        }
+        
+        .color-option {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .color-item {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            position: relative;
+            border: 2px solid transparent;
+        }
+        
+        .color-item.active {
+            border-color: var(--text-color);
+        }
+        
+        .color-item.active::after {
+            content: '\f00c';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 0.8rem;
+        }
+        
+        .color-blue {
+            background-color: #2563eb;
+        }
+        
+        .color-green {
+            background-color: #10b981;
+        }
+        
+        .color-purple {
+            background-color: #8b5cf6;
+        }
+        
+        .color-orange {
+            background-color: #f59e0b;
+        }
+        
+        .color-red {
+            background-color: #ef4444;
+        }
+        
+        .connected-app {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .connected-app:last-child {
+            border-bottom: none;
+        }
+        
+        .app-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .app-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background-color: var(--background-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        
+        .app-icon i {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
+        
+        .app-details h4 {
+            margin: 0 0 5px;
+            font-size: 1rem;
+        }
+        
+        .app-details p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        
+        .danger-zone {
+            margin-top: 40px;
+            padding: 20px;
+            border: 1px solid #fee2e2;
+            border-radius: 8px;
+            background-color: #fef2f2;
+        }
+        
+        .danger-zone h3 {
+            color: #b91c1c;
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .danger-action {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #fecaca;
+        }
+        
+        .danger-action:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        
+        .danger-info h4 {
+            margin: 0 0 5px;
+            font-size: 1rem;
+            color: #991b1b;
+        }
+        
+        .danger-info p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #7f1d1d;
+        }
+        
+        .btn-danger {
+            background-color: white;
+            color: #dc2626;
+            border: 1px solid #dc2626;
+        }
+        
+        .btn-danger:hover {
+            background-color: #dc2626;
+            color: white;
+        }
+        
+        .avatar-section {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .avatar-preview {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: var(--background-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            overflow: hidden;
+        }
+        
+        .avatar-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .avatar-preview i {
+            font-size: 2.5rem;
+            color: var(--text-light);
+        }
+        
+        .avatar-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .settings-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cabeçalho -->
+    <header class="dashboard-header">
+        <div class="header-container">
+            <div class="header-left">
+                <a href="index.html" class="logo">FinançasPro</a>
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+                        <li><a href="transactions.html"><i class="fas fa-exchange-alt"></i> Transações</a></li>
+                        <li><a href="goals.html"><i class="fas fa-bullseye"></i> Metas</a></li>
+                        <li><a href="reports.html"><i class="fas fa-file-alt"></i> Relatórios</a></li>
+                    </ul>
+                </nav>
+            </div>
+            
+            <div class="header-right">
+                <button class="btn-icon" id="notificationsBtn">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </button>
+                
+                <div class="user-menu">
+                    <button class="user-menu-btn">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <span>Eduardo Silva</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    
+                    <div class="dropdown-menu">
+                        <a href="settings.html" class="dropdown-item active">
+                            <i class="fas fa-cog"></i> Configurações
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <i class="fas fa-user-circle"></i> Perfil
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <i class="fas fa-question-circle"></i> Ajuda
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="login.html" class="dropdown-item">
+                            <i class="fas fa-sign-out-alt"></i> Sair
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+        <div class="settings-container">
+            <div class="settings-header">
+                <h1 class="settings-title">Configurações</h1>
+            </div>
+            
+            <div class="settings-layout">
+                <!-- Sidebar de Navegação -->
+                <div class="settings-sidebar">
+                    <ul class="settings-nav">
+                        <li class="settings-nav-item">
+                            <a href="#profile" class="settings-nav-link active" data-section="profile">
+                                <i class="fas fa-user"></i> Perfil
+                            </a>
+                        </li>
+                        <li class="settings-nav-item">
+                            <a href="#account" class="settings-nav-link" data-section="account">
+                                <i class="fas fa-user-shield"></i> Conta
+                            </a>
+                        </li>
+                        <li class="settings-nav-item">
+                            <a href="#preferences" class="settings-nav-link" data-section="preferences">
+                                <i class="fas fa-sliders-h"></i> Preferências
+                            </a>
+                        </li>
+                        <li class="settings-nav-item">
+                            <a href="#notifications" class="settings-nav-link" data-section="notifications">
+                                <i class="fas fa-bell"></i> Notificações
+                            </a>
+                        </li>
+                        <li class="settings-nav-item">
+                            <a href="#integrations" class="settings-nav-link" data-section="integrations">
+                                <i class="fas fa-plug"></i> Integrações
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Conteúdo das Configurações -->
+                <div class="settings-content">
+                    <!-- Seção de Perfil -->
+                    <div id="profile" class="settings-section active">
+                        <h2 class="settings-section-title">Perfil</h2>
+                        
+                        <div class="avatar-section">
+                            <div class="avatar-preview">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="avatar-actions">
+                                <button class="btn btn-outline">Carregar Foto</button>
+                                <button class="btn btn-text">Remover</button>
+                            </div>
+                        </div>
+                        
+                        <form id="profileForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="firstName">Nome</label>
+                                    <input type="text" class="form-input" id="firstName" value="Eduardo">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label" for="lastName">Sobrenome</label>
+                                    <input type="text" class="form-input" id="lastName" value="Silva">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="email">E-mail</label>
+                                <input type="email" class="form-input" id="email" value="eduardo.silva@exemplo.com">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="phone">Telefone</label>
+                                <input type="tel" class="form-input" id="phone" value="(11) 98765-4321">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="bio">Sobre mim</label>
+                                <textarea class="form-input" id="bio" rows="4">Profissional de finanças buscando organizar melhor meus gastos pessoais e planejar investimentos futuros.</textarea>
+                            </div>
+                            
+                            <div class="settings-actions">
+                                <button type="button" class="btn btn-cancel">Cancelar</button>
+                                <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Seção de Conta -->
+                    <div id="account" class="settings-section">
+                        <h2 class="settings-section-title">Conta</h2>
+                        
+                        <form id="accountForm">
+                            <div class="form-group">
+                                <label class="form-label" for="currentPassword">Senha Atual</label>
+                                <input type="password" class="form-input" id="currentPassword" placeholder="Digite sua senha atual">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="newPassword">Nova Senha</label>
+                                <input type="password" class="form-input" id="newPassword" placeholder="Digite sua nova senha">
+                                <p class="form-help">A senha deve ter pelo menos 8 caracteres, incluindo letras maiúsculas, minúsculas, números e caracteres especiais.</p>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="confirmPassword">Confirmar Nova Senha</label>
+                                <input type="password" class="form-input" id="confirmPassword" placeholder="Confirme sua nova senha">
+                            </div>
+                            
+                            <div class="settings-actions">
+                                <button type="button" class="btn btn-cancel">Cancelar</button>
+                                <button type="submit" class="btn btn-primary">Atualizar Senha</button>
+                            </div>
+                        </form>
+                        
+                        <div class="danger-zone">
+                            <h3>Zona de Perigo</h3>
+                            
+                            <div class="danger-action">
+                                <div class="danger-info">
+                                    <h4>Exportar Dados</h4>
+                                    <p>Baixe uma cópia de todos os seus dados financeiros.</p>
+                                </div>
+                                <button class="btn btn-outline">Exportar</button>
+                            </div>
+                            
+                            <div class="danger-action">
+                                <div class="danger-info">
+                                    <h4>Desativar Conta</h4>
+                                    <p>Sua conta será desativada temporariamente.</p>
+                                </div>
+                                <button class="btn btn-outline">Desativar</button>
+                            </div>
+                            
+                            <div class="danger-action">
+                                <div class="danger-info">
+                                    <h4>Excluir Conta</h4>
+                                    <p>Todos os seus dados serão permanentemente excluídos.</p>
+                                </div>
+                                <button class="btn btn-danger">Excluir</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Seção de Preferências -->
+                    <div id="preferences" class="settings-section">
+                        <h2 class="settings-section-title">Preferências</h2>
+                        
+                        <form id="preferencesForm">
+                            <div class="form-group">
+                                <label class="form-label" for="language">Idioma</label>
+                                <select class="form-select" id="language">
+                                    <option value="pt-BR" selected>Português (Brasil)</option>
+                                    <option value="en-US">English (US)</option>
+                                    <option value="es">Español</option>
+                                    <option value="fr">Français</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="currency">Moeda</label>
+                                <select class="form-select" id="currency">
+                                    <option value="BRL" selected>Real Brasileiro (R$)</option>
+                                    <option value="USD">US Dollar ($)</option>
+                                    <option value="EUR">Euro (€)</option>
+                                    <option value="GBP">British Pound (£)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="dateFormat">Formato de Data</label>
+                                <select class="form-select" id="dateFormat">
+                                    <option value="DD/MM/YYYY" selected>DD/MM/AAAA</option>
+                                    <option value="MM/DD/YYYY">MM/DD/AAAA</option>
+                                    <option value="YYYY-MM-DD">AAAA-MM-DD</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Tema</label>
+                                <div class="form-checkbox">
+                                    <input type="radio" id="lightTheme" name="theme" value="light" checked>
+                                    <label for="lightTheme">Claro</label>
+                                </div>
+                                <div class="form-checkbox">
+                                    <input type="radio" id="darkTheme" name="theme" value="dark">
+                                    <label for="darkTheme">Escuro</label>
+                                </div>
+                                <div class="form-checkbox">
+                                    <input type="radio" id="systemTheme" name="theme" value="system">
+                                    <label for="systemTheme">Usar configuração do sistema</label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Cor Principal</label>
+                                <div class="color-option">
+                                    <div class="color-item color-blue active" data-color="blue"></div>
+                                    <div class="color-item color-green" data-color="green"></div>
+                                    <div class="color-item color-purple" data-color="purple"></div>
+                                    <div class="color-item color-orange" data-color="orange"></div>
+                                    <div class="color-item color-red" data-color="red"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="settings-actions">
+                                <button type="button" class="btn btn-cancel">Cancelar</button>
+                                <button type="submit" class="btn btn-primary">Salvar Preferências</button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Seção de Notificações -->
+                    <div id="notifications" class="settings-section">
+                        <h2 class="settings-section-title">Notificações</h2>
+                        
+                        <div class="notification-item">
+                            <div class="notification-info">
+                                <h4 class="notification-title">Alertas de Orçamento</h4>
+                                <p class="notification-desc">Receba notificações quando estiver próximo do limite do orçamento.</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="notification-item">
+                            <div class="notification-info">
+                                <h4 class="notification-title">Lembretes de Contas</h4>
+                                <p class="notification-desc">Receba lembretes sobre contas a pagar.</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="notification-item">
+                            <div class="notification-info">
+                                <h4 class="notification-title">Metas Financeiras</h4>
+                                <p class="notification-desc">Receba atualizações sobre o progresso das suas metas.</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="notification-item">
+                            <div class="notification-info">
+                                <h4 class="notification-title">Dicas Financeiras</h4>
+                                <p class="notification-desc">Receba dicas e sugestões para melhorar suas finanças.</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="notification-item">
+                            <div class="notification-info">
+                                <h4 class="notification-title">Novidades e Atualizações</h4>
+                                <p class="notification-desc">Receba informações sobre novos recursos e atualizações.</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="settings-actions">
+                            <button class="btn btn-outline">Desativar Todas</button>
+                            <button class="btn btn-primary">Salvar Preferências</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Seção de Integrações -->
+                    <div id="integrations" class="settings-section">
+                        <h2 class="settings-section-title">Integrações</h2>
+                        
+                        <div class="connected-app">
+                            <div class="app-info">
+                                <div class="app-icon">
+                                    <i class="fas fa-university"></i>
+                                </div>
+                                <div class="app-details">
+                                    <h4>Banco Digital</h4>
+                                    <p>Conectado em 15/05/2023</p>
+                                </div>
+                            </div>
+                            <button class="btn btn-outline btn-sm">Desconectar</button>
+                        </div>
+                        
+                        <div class="connected-app">
+                            <div class="app-info">
+                                <div class="app-icon">
+                                    <i class="fas fa-credit-card"></i>
+                                </div>
+                                <div class="app-details">
+                                    <h4>Cartão de Crédito</h4>
+                                    <p>Conectado em 10/06/2023</p>
+                                </div>
+                            </div>
+                            <button class="btn btn-outline btn-sm">Desconectar</button>
+                        </div>
+                        
+                        <div class="connected-app">
+                            <div class="app-info">
+                                <div class="app-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div class="app-details">
+                                    <h4>Plataforma de Investimentos</h4>
+                                    <p>Não conectado</p>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary btn-sm">Conectar</button>
+                        </div>
+                        
+                        <div class="connected-app">
+                            <div class="app-info">
+                                <div class="app-icon">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </div>
+                                <div class="app-details">
+                                    <h4>E-commerce</h4>
+                                    <p>Não conectado</p>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary btn-sm">Conectar</button>
+                        </div>
+                        
+                        <div class="settings-actions">
+                            <button class="btn btn-outline">Atualizar Todas</button>
+                            <button class="btn btn-primary">Adicionar Nova Integração</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navegação entre seções de configurações
+            const navLinks = document.querySelectorAll('.settings-nav-link');
+            const sections = document.querySelectorAll('.settings-section');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetSection = this.getAttribute('data-section');
+                    
+                    // Atualizar links ativos
+                    navLinks.forEach(link => link.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Mostrar seção correspondente
+                    sections.forEach(section => section.classList.remove('active'));
+                    document.getElementById(targetSection).classList.add('active');
+                });
+            });
+            
+            // Dropdown do menu de usuário
+            const userMenuBtn = document.querySelector('.user-menu-btn');
+            const dropdownMenu = document.querySelector('.dropdown-menu');
+            
+            userMenuBtn.addEventListener('click', function() {
+                dropdownMenu.classList.toggle('show');
+            });
+            
+            // Fechar dropdown ao clicar fora
+            document.addEventListener('click', function(e) {
+                if (!userMenuBtn.contains(e.target) && !dropdownMenu.contains(e.target)) {
+                    dropdownMenu.classList.remove('show');
+                }
+            });
+            
+            // Seleção de cores
+            const colorItems = document.querySelectorAll('.color-item');
+            
+            colorItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    colorItems.forEach(item => item.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const color = this.getAttribute('data-color');
+                    console.log(`Cor selecionada: ${color}`);
+                    // Aqui você implementaria a lógica para mudar a cor do tema
+                });
+            });
+            
+            // Manipulação de formulários
+            const forms = document.querySelectorAll('form');
+            
+            forms.forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Simulação de salvamento
+                    const formId = this.id;
+                    console.log(`Formulário ${formId} enviado`);
+                    
+                    // Exibir mensagem de sucesso
+                    alert('Configurações salvas com sucesso!');
+                });
+            });
+            
+            // Botões de cancelar
+            const cancelButtons = document.querySelectorAll('.btn-cancel');
+            
+            cancelButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const form = this.closest('form');
+                    form.reset();
+                });
+            });
+            
+            // Botão de perigo (excluir conta)
+            const deleteButton = document.querySelector('.btn-danger');
+            
+            deleteButton.addEventListener('click', function() {
+                const confirmed = confirm('Tem certeza que deseja excluir sua conta? Esta ação não pode ser desfeita.');
+                
+                if (confirmed) {
+                    alert('Conta excluída com sucesso. Você será redirecionado para a página inicial.');
+                    window.location.href = 'index.html';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

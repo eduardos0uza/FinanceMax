@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro - FinançasPro</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos específicos para a página de cadastro */
+        body {
+            background-color: var(--background-light);
+        }
+        
+        .auth-container {
+            display: flex;
+            min-height: 100vh;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .auth-card {
+            background-color: var(--background-white);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            overflow: hidden;
+        }
+        
+        .auth-image {
+            flex: 1;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .auth-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('img/finance-pattern.svg');
+            background-size: cover;
+            opacity: 0.1;
+        }
+        
+        .auth-image-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .auth-image h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        .auth-image p {
+            margin-bottom: 30px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        
+        .auth-features {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .auth-features li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .auth-features i {
+            margin-right: 10px;
+            background-color: rgba(255, 255, 255, 0.2);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+        
+        .auth-form {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .auth-header h2 {
+            font-size: 1.8rem;
+            color: var(--text-color);
+            margin-bottom: 10px;
+        }
+        
+        .auth-header p {
+            color: var(--text-light);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+            outline: none;
+        }
+        
+        .input-group {
+            position: relative;
+        }
+        
+        .input-icon {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            left: 15px;
+            color: var(--text-light);
+        }
+        
+        .input-with-icon {
+            padding-left: 45px;
+        }
+        
+        .password-toggle {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            right: 15px;
+            color: var(--text-light);
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+        
+        .password-requirements {
+            margin-top: 8px;
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+        
+        .password-requirements ul {
+            padding-left: 20px;
+            margin: 5px 0 0;
+        }
+        
+        .password-requirements li {
+            margin-bottom: 3px;
+        }
+        
+        .password-requirements li.valid {
+            color: var(--success-color);
+        }
+        
+        .terms-checkbox {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .terms-checkbox input {
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+        
+        .terms-checkbox label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+        
+        .terms-checkbox a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .terms-checkbox a:hover {
+            text-decoration: underline;
+        }
+        
+        .auth-btn {
+            width: 100%;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+        
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+            color: var(--text-light);
+        }
+        
+        .auth-divider::before,
+        .auth-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background-color: var(--border-color);
+        }
+        
+        .auth-divider span {
+            padding: 0 15px;
+            font-size: 0.9rem;
+        }
+        
+        .social-login {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .social-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid var(--border-color);
+            background-color: white;
+            color: var(--text-color);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .social-btn:hover {
+            background-color: var(--background-light);
+        }
+        
+        .social-btn i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .social-btn.google i {
+            color: #DB4437;
+        }
+        
+        .social-btn.facebook i {
+            color: #4267B2;
+        }
+        
+        .auth-footer {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        .auth-footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .back-to-home {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+            transition: var(--transition);
+            z-index: 10;
+        }
+        
+        .back-to-home i {
+            margin-right: 8px;
+        }
+        
+        .back-to-home:hover {
+            opacity: 0.9;
+        }
+        
+        @media (max-width: 768px) {
+            .auth-card {
+                flex-direction: column;
+            }
+            
+            .auth-image {
+                padding: 30px;
+                text-align: center;
+            }
+            
+            .auth-features li {
+                justify-content: center;
+            }
+            
+            .auth-form {
+                padding: 30px;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <a href="index.html" class="back-to-home">
+            <i class="fas fa-arrow-left"></i> Voltar para o Início
+        </a>
+        
+        <div class="auth-card">
+            <div class="auth-image">
+                <div class="auth-image-content">
+                    <h2>Junte-se ao FinançasPro</h2>
+                    <p>Crie sua conta e comece a transformar sua vida financeira hoje mesmo.</p>
+                    
+                    <ul class="auth-features">
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Cadastro rápido e seguro</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-lock"></i>
+                            <span>Seus dados estão protegidos</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-rocket"></i>
+                            <span>Comece a usar imediatamente</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-headset"></i>
+                            <span>Suporte dedicado</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-gift"></i>
+                            <span>14 dias de teste gratuito</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="auth-form">
+                <div class="auth-header">
+                    <h2>Criar uma nova conta</h2>
+                    <p>Preencha os campos abaixo para se cadastrar</p>
+                </div>
+                
+                <form id="registerForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="firstName">Nome</label>
+                            <div class="input-group">
+                                <i class="fas fa-user input-icon"></i>
+                                <input type="text" class="form-input input-with-icon" id="firstName" placeholder="Seu nome" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="lastName">Sobrenome</label>
+                            <div class="input-group">
+                                <i class="fas fa-user input-icon"></i>
+                                <input type="text" class="form-input input-with-icon" id="lastName" placeholder="Seu sobrenome" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="email">E-mail</label>
+                        <div class="input-group">
+                            <i class="fas fa-envelope input-icon"></i>
+                            <input type="email" class="form-input input-with-icon" id="email" placeholder="seu@email.com" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="password">Senha</label>
+                        <div class="input-group">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" class="form-input input-with-icon" id="password" placeholder="Crie uma senha forte" required>
+                            <button type="button" class="password-toggle" id="togglePassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="password-requirements">
+                            <p>A senha deve conter:</p>
+                            <ul>
+                                <li id="length">Pelo menos 8 caracteres</li>
+                                <li id="uppercase">Pelo menos 1 letra maiúscula</li>
+                                <li id="lowercase">Pelo menos 1 letra minúscula</li>
+                                <li id="number">Pelo menos 1 número</li>
+                                <li id="special">Pelo menos 1 caractere especial</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="confirmPassword">Confirmar Senha</label>
+                        <div class="input-group">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" class="form-input input-with-icon" id="confirmPassword" placeholder="Confirme sua senha" required>
+                            <button type="button" class="password-toggle" id="toggleConfirmPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="terms-checkbox">
+                        <input type="checkbox" id="termsAgree" required>
+                        <label for="termsAgree">
+                            Eu li e concordo com os <a href="terms.html">Termos de Uso</a> e a <a href="privacy.html">Política de Privacidade</a> do FinançasPro.
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary auth-btn">Criar Conta</button>
+                    
+                    <div class="auth-divider">
+                        <span>ou cadastre-se com</span>
+                    </div>
+                    
+                    <div class="social-login">
+                        <button type="button" class="social-btn google">
+                            <i class="fab fa-google"></i> Google
+                        </button>
+                        <button type="button" class="social-btn facebook">
+                            <i class="fab fa-facebook-f"></i> Facebook
+                        </button>
+                    </div>
+                    
+                    <div class="auth-footer">
+                        <p>Já tem uma conta? <a href="login.html">Faça login</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Toggle password visibility
+            const togglePassword = document.getElementById('togglePassword');
+            const passwordInput = document.getElementById('password');
+            
+            togglePassword.addEventListener('click', function() {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                
+                // Toggle eye icon
+                this.querySelector('i').classList.toggle('fa-eye');
+                this.querySelector('i').classList.toggle('fa-eye-slash');
+            });
+            
+            // Toggle confirm password visibility
+            const toggleConfirmPassword = document.getElementById('toggleConfirmPassword');
+            const confirmPasswordInput = document.getElementById('confirmPassword');
+            
+            toggleConfirmPassword.addEventListener('click', function() {
+                const type = confirmPasswordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                confirmPasswordInput.setAttribute('type', type);
+                
+                // Toggle eye icon
+                this.querySelector('i').classList.toggle('fa-eye');
+                this.querySelector('i').classList.toggle('fa-eye-slash');
+            });
+            
+            // Password validation
+            const passwordRequirements = {
+                length: document.getElementById('length'),
+                uppercase: document.getElementById('uppercase'),
+                lowercase: document.getElementById('lowercase'),
+                number: document.getElementById('number'),
+                special: document.getElementById('special')
+            };
+            
+            passwordInput.addEventListener('input', function() {
+                const password = this.value;
+                
+                // Check length
+                if (password.length >= 8) {
+                    passwordRequirements.length.classList.add('valid');
+                } else {
+                    passwordRequirements.length.classList.remove('valid');
+                }
+                
+                // Check uppercase
+                if (/[A-Z]/.test(password)) {
+                    passwordRequirements.uppercase.classList.add('valid');
+                } else {
+                    passwordRequirements.uppercase.classList.remove('valid');
+                }
+                
+                // Check lowercase
+                if (/[a-z]/.test(password)) {
+                    passwordRequirements.lowercase.classList.add('valid');
+                } else {
+                    passwordRequirements.lowercase.classList.remove('valid');
+                }
+                
+                // Check number
+                if (/[0-9]/.test(password)) {
+                    passwordRequirements.number.classList.add('valid');
+                } else {
+                    passwordRequirements.number.classList.remove('valid');
+                }
+                
+                // Check special character
+                if (/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
+                    passwordRequirements.special.classList.add('valid');
+                } else {
+                    passwordRequirements.special.classList.remove('valid');
+                }
+            });
+            
+            // Form submission
+            const registerForm = document.getElementById('registerForm');
+            
+            registerForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const firstName = document.getElementById('firstName').value;
+                const lastName = document.getElementById('lastName').value;
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                const termsAgree = document.getElementById('termsAgree').checked;
+                
+                // Validate passwords match
+                if (password !== confirmPassword) {
+                    alert('As senhas não coincidem!');
+                    return;
+                }
+                
+                // Validate password requirements
+                const isPasswordValid = [
+                    password.length >= 8,
+                    /[A-Z]/.test(password),
+                    /[a-z]/.test(password),
+                    /[0-9]/.test(password),
+                    /[!@#$%^&*(),.?":{}|<>]/.test(password)
+                ].every(Boolean);
+                
+                if (!isPasswordValid) {
+                    alert('Sua senha não atende a todos os requisitos!');
+                    return;
+                }
+                
+                // Validate terms agreement
+                if (!termsAgree) {
+                    alert('Você precisa concordar com os Termos de Uso e Política de Privacidade!');
+                    return;
+                }
+                
+                // Em um caso real, você enviaria esses dados para o servidor
+                console.log('Registration data:', { firstName, lastName, email, password, termsAgree });
+                
+                // Simulação de cadastro bem-sucedido
+                alert('Cadastro realizado com sucesso! Redirecionando para o dashboard...');
+                window.location.href = 'dashboard.html';
+            });
+            
+            // Social login buttons
+            const socialButtons = document.querySelectorAll('.social-btn');
+            
+            socialButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const provider = this.classList.contains('google') ? 'Google' : 'Facebook';
+                    
+                    // Em um caso real, você iniciaria o fluxo de autenticação social
+                    console.log(`Iniciando cadastro com ${provider}`);
+                    
+                    // Simulação de cadastro bem-sucedido
+                    alert(`Cadastro com ${provider} simulado com sucesso!`);
+                    window.location.href = 'dashboard.html';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

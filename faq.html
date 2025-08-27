@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perguntas Frequentes - FinançasPro</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos específicos para a página de FAQ */
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .faq-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .faq-title {
+            font-size: 2rem;
+            color: var(--text-color);
+            margin-bottom: 10px;
+        }
+        
+        .faq-subtitle {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .faq-search {
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .faq-search input {
+            width: 100%;
+            padding: 15px 20px;
+            padding-left: 45px;
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+            font-size: 1rem;
+            box-shadow: var(--shadow-light);
+        }
+        
+        .faq-search input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .faq-search i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+        
+        .faq-categories {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .faq-category {
+            padding: 8px 20px;
+            border-radius: 20px;
+            background-color: var(--background-light);
+            color: var(--text-color);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-category:hover {
+            background-color: var(--primary-color-light);
+        }
+        
+        .faq-category.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .faq-content {
+            background-color: var(--background-white);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            padding: 30px;
+        }
+        
+        .faq-section {
+            margin-bottom: 30px;
+        }
+        
+        .faq-section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .faq-section-title {
+            font-size: 1.4rem;
+            color: var(--text-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .faq-item {
+            margin-bottom: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .faq-question {
+            padding: 18px 20px;
+            background-color: var(--background-light);
+            color: var(--text-color);
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-question:hover {
+            background-color: var(--primary-color-light);
+        }
+        
+        .faq-question i {
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-question.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .faq-question.active i {
+            transform: rotate(180deg);
+        }
+        
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            line-height: 1.6;
+            color: var(--text-color);
+        }
+        
+        .faq-answer.active {
+            padding: 20px;
+            max-height: 500px;
+        }
+        
+        .faq-answer p {
+            margin-bottom: 15px;
+        }
+        
+        .faq-answer p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .faq-answer ul {
+            margin-bottom: 15px;
+            padding-left: 20px;
+        }
+        
+        .faq-answer li {
+            margin-bottom: 8px;
+        }
+        
+        .faq-contact {
+            text-align: center;
+            margin-top: 40px;
+            padding: 30px;
+            background-color: var(--background-light);
+            border-radius: 10px;
+        }
+        
+        .faq-contact-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+        
+        .faq-contact-text {
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+        
+        .back-to-home {
+            display: flex;
+            align-items: center;
+            color: var(--text-color);
+            text-decoration: none;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        
+        .back-to-home i {
+            margin-right: 8px;
+        }
+        
+        .back-to-home:hover {
+            color: var(--primary-color);
+        }
+        
+        @media (max-width: 768px) {
+            .faq-content {
+                padding: 20px;
+            }
+            
+            .faq-categories {
+                gap: 10px;
+            }
+            
+            .faq-category {
+                padding: 6px 15px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="faq-container">
+        <a href="index.html" class="back-to-home">
+            <i class="fas fa-arrow-left"></i> Voltar para o Início
+        </a>
+        
+        <div class="faq-header">
+            <h1 class="faq-title">Perguntas Frequentes</h1>
+            <p class="faq-subtitle">Encontre respostas para as dúvidas mais comuns sobre o FinançasPro e como gerenciar melhor suas finanças.</p>
+        </div>
+        
+        <div class="faq-search">
+            <i class="fas fa-search"></i>
+            <input type="text" id="faqSearch" placeholder="Buscar perguntas...">
+        </div>
+        
+        <div class="faq-categories">
+            <div class="faq-category active" data-category="all">Todas</div>
+            <div class="faq-category" data-category="account">Conta</div>
+            <div class="faq-category" data-category="features">Funcionalidades</div>
+            <div class="faq-category" data-category="security">Segurança</div>
+            <div class="faq-category" data-category="billing">Pagamentos</div>
+        </div>
+        
+        <div class="faq-content">
+            <div class="faq-section" data-category="account">
+                <h2 class="faq-section-title">Conta e Cadastro</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Como criar uma conta no FinançasPro?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Criar uma conta no FinançasPro é simples e rápido. Siga estes passos:</p>
+                        <ol>
+                            <li>Acesse a página inicial do FinançasPro</li>
+                            <li>Clique no botão "Criar Conta" no canto superior direito</li>
+                            <li>Preencha o formulário com seus dados pessoais</li>
+                            <li>Crie uma senha segura</li>
+                            <li>Aceite os termos de uso e política de privacidade</li>
+                            <li>Clique em "Cadastrar"</li>
+                        </ol>
+                        <p>Após o cadastro, você receberá um e-mail de confirmação. Clique no link enviado para ativar sua conta e começar a usar o FinançasPro.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Esqueci minha senha. Como recuperá-la?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Se você esqueceu sua senha, siga estas etapas para recuperá-la:</p>
+                        <ol>
+                            <li>Na página de login, clique em "Esqueceu a senha?"</li>
+                            <li>Digite o e-mail associado à sua conta</li>
+                            <li>Clique em "Enviar link de recuperação"</li>
+                            <li>Verifique sua caixa de entrada (e pasta de spam) para o e-mail de recuperação</li>
+                            <li>Clique no link fornecido no e-mail</li>
+                            <li>Crie uma nova senha seguindo as instruções</li>
+                        </ol>
+                        <p>O link de recuperação expira após 24 horas. Se você não receber o e-mail ou o link expirar, repita o processo.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Posso ter mais de uma conta no FinançasPro?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Não, cada usuário deve ter apenas uma conta no FinançasPro, associada a um único endereço de e-mail. Isso garante a integridade dos dados e evita duplicações.</p>
+                        <p>No entanto, dentro da sua conta, você pode criar múltiplos perfis financeiros para gerenciar diferentes aspectos das suas finanças, como:</p>
+                        <ul>
+                            <li>Finanças pessoais</li>
+                            <li>Finanças familiares</li>
+                            <li>Pequenos negócios</li>
+                        </ul>
+                        <p>Para configurar perfis adicionais, acesse "Configurações" > "Perfis" no menu principal.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-section" data-category="features">
+                <h2 class="faq-section-title">Funcionalidades</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Como adicionar uma nova transação?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Para adicionar uma nova transação no FinançasPro, siga estes passos:</p>
+                        <ol>
+                            <li>Acesse seu Dashboard</li>
+                            <li>Clique no botão "+" ou "Nova Transação" no canto superior direito</li>
+                            <li>Selecione o tipo de transação (Receita ou Despesa)</li>
+                            <li>Preencha os detalhes da transação (valor, data, categoria, descrição)</li>
+                            <li>Se desejar, adicione um comprovante (recibo ou nota fiscal)</li>
+                            <li>Clique em "Salvar"</li>
+                        </ol>
+                        <p>Você também pode adicionar transações recorrentes para itens que se repetem mensalmente, como aluguel ou assinaturas, selecionando a opção "Transação Recorrente" e definindo a frequência.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Como criar e gerenciar metas financeiras?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>O FinançasPro permite que você crie e acompanhe metas financeiras para ajudar a alcançar seus objetivos. Para criar uma meta:</p>
+                        <ol>
+                            <li>Acesse a seção "Metas" no menu principal</li>
+                            <li>Clique em "Nova Meta"</li>
+                            <li>Defina um nome para sua meta (ex: "Viagem para Europa")</li>
+                            <li>Estabeleça o valor total necessário</li>
+                            <li>Defina a data limite para atingir a meta</li>
+                            <li>Opcionalmente, adicione uma imagem representativa</li>
+                            <li>Clique em "Criar Meta"</li>
+                        </ol>
+                        <p>Para gerenciar suas metas, você pode:</p>
+                        <ul>
+                            <li>Registrar depósitos para sua meta</li>
+                            <li>Ajustar o valor total ou a data limite</li>
+                            <li>Visualizar seu progresso através de gráficos</li>
+                            <li>Configurar lembretes automáticos para depósitos</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Como gerar relatórios financeiros?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>O FinançasPro oferece diversos tipos de relatórios para ajudar você a analisar suas finanças. Para gerar um relatório:</p>
+                        <ol>
+                            <li>Acesse a seção "Relatórios" no menu principal</li>
+                            <li>Selecione o tipo de relatório desejado (Fluxo de Caixa, Despesas por Categoria, etc.)</li>
+                            <li>Defina o período de análise (mês atual, trimestre, ano, personalizado)</li>
+                            <li>Aplique filtros adicionais se necessário (categorias específicas, contas)</li>
+                            <li>Clique em "Gerar Relatório"</li>
+                        </ol>
+                        <p>Você pode visualizar os relatórios diretamente na plataforma ou exportá-los nos formatos PDF, Excel ou CSV para análise posterior ou compartilhamento.</p>
+                        <p>Para relatórios recorrentes, você pode configurar o envio automático por e-mail em "Configurações" > "Notificações e Relatórios".</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-section" data-category="security">
+                <h2 class="faq-section-title">Segurança</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Como o FinançasPro protege meus dados financeiros?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>A segurança dos seus dados é nossa prioridade. O FinançasPro implementa diversas medidas de proteção:</p>
+                        <ul>
+                            <li><strong>Criptografia de ponta a ponta:</strong> Todos os dados são criptografados durante a transmissão e armazenamento</li>
+                            <li><strong>Autenticação de dois fatores (2FA):</strong> Camada adicional de segurança para acessar sua conta</li>
+                            <li><strong>Monitoramento contínuo:</strong> Sistemas automatizados para detectar e prevenir atividades suspeitas</li>
+                            <li><strong>Backups regulares:</strong> Seus dados são regularmente copiados e armazenados de forma segura</li>
+                            <li><strong>Conformidade com regulamentações:</strong> Seguimos as melhores práticas e regulamentações de proteção de dados</li>
+                        </ul>
+                        <p>Além disso, realizamos auditorias de segurança periódicas e atualizamos constantemente nossos sistemas para garantir o mais alto nível de proteção.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Como ativar a autenticação de dois fatores (2FA)?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>A autenticação de dois fatores (2FA) adiciona uma camada extra de segurança à sua conta. Para ativá-la:</p>
+                        <ol>
+                            <li>Acesse "Configurações" > "Segurança"</li>
+                            <li>Localize a opção "Autenticação de Dois Fatores" e clique em "Ativar"</li>
+                            <li>Escolha seu método preferido:
+                                <ul>
+                                    <li>Aplicativo autenticador (Google Authenticator, Microsoft Authenticator, etc.)</li>
+                                    <li>SMS para seu número de celular</li>
+                                    <li>E-mail</li>
+                                </ul>
+                            </li>
+                            <li>Siga as instruções específicas para o método escolhido</li>
+                            <li>Guarde os códigos de backup fornecidos em um local seguro</li>
+                        </ol>
+                        <p>Após a ativação, você precisará fornecer um código de verificação adicional ao fazer login, mesmo que já tenha inserido sua senha corretamente.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        O que fazer se detectar atividade suspeita na minha conta?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Se você notar qualquer atividade suspeita em sua conta, siga estas etapas imediatamente:</p>
+                        <ol>
+                            <li><strong>Altere sua senha:</strong> Acesse "Configurações" > "Segurança" e crie uma nova senha forte</li>
+                            <li><strong>Verifique suas transações recentes:</strong> Identifique quaisquer registros que você não reconheça</li>
+                            <li><strong>Ative a autenticação de dois fatores:</strong> Se ainda não estiver ativa</li>
+                            <li><strong>Revise dispositivos conectados:</strong> Em "Configurações" > "Segurança" > "Sessões Ativas", encerre sessões desconhecidas</li>
+                            <li><strong>Entre em contato com nosso suporte:</strong> Reporte a atividade suspeita através do e-mail seguranca@financaspro.com.br ou pelo telefone (11) 3000-0001</li>
+                        </ol>
+                        <p>Nossa equipe de segurança investigará o incidente e tomará as medidas necessárias para proteger sua conta. Em casos graves, podemos temporariamente bloquear o acesso à sua conta até que a situação seja resolvida.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-section" data-category="billing">
+                <h2 class="faq-section-title">Pagamentos e Planos</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Quais são os planos disponíveis no FinançasPro?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>O FinançasPro oferece diferentes planos para atender às suas necessidades:</p>
+                        <ul>
+                            <li><strong>Plano Gratuito:</strong>
+                                <ul>
+                                    <li>Gerenciamento básico de receitas e despesas</li>
+                                    <li>Até 2 contas financeiras</li>
+                                    <li>Relatórios mensais simples</li>
+                                    <li>Armazenamento limitado para comprovantes</li>
+                                </ul>
+                            </li>
+                            <li><strong>Plano Pessoal (R$ 19,90/mês):</strong>
+                                <ul>
+                                    <li>Todas as funcionalidades do plano gratuito</li>
+                                    <li>Até 10 contas financeiras</li>
+                                    <li>Relatórios detalhados e exportáveis</li>
+                                    <li>Metas financeiras ilimitadas</li>
+                                    <li>Categorias personalizáveis</li>
+                                </ul>
+                            </li>
+                            <li><strong>Plano Familiar (R$ 29,90/mês):</strong>
+                                <ul>
+                                    <li>Todas as funcionalidades do plano Pessoal</li>
+                                    <li>Até 5 usuários</li>
+                                    <li>Contas compartilhadas</li>
+                                    <li>Controle de orçamento familiar</li>
+                                    <li>Permissões personalizáveis por usuário</li>
+                                </ul>
+                            </li>
+                            <li><strong>Plano Empresarial (R$ 49,90/mês):</strong>
+                                <ul>
+                                    <li>Todas as funcionalidades do plano Familiar</li>
+                                    <li>Até 10 usuários (usuários adicionais por R$ 5,00/mês cada)</li>
+                                    <li>Integração com sistemas contábeis</li>
+                                    <li>Relatórios fiscais</li>
+                                    <li>API para integrações personalizadas</li>
+                                </ul>
+                            </li>
+                        </ul>
+                        <p>Todos os planos pagos oferecem um período de teste gratuito de 14 dias. Para mais detalhes, visite nossa página de <a href="#">Planos e Preços</a>.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Como alterar ou cancelar meu plano?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Você pode alterar ou cancelar seu plano a qualquer momento através do seu painel de controle:</p>
+                        <ol>
+                            <li>Acesse "Configurações" > "Assinatura e Pagamentos"</li>
+                            <li>Para alterar: Clique em "Alterar Plano" e selecione o novo plano desejado</li>
+                            <li>Para cancelar: Clique em "Cancelar Assinatura" e siga as instruções</li>
+                        </ol>
+                        <p><strong>Política de alteração:</strong></p>
+                        <ul>
+                            <li>Upgrade (mudar para um plano superior): Aplicado imediatamente, com cobrança proporcional da diferença</li>
+                            <li>Downgrade (mudar para um plano inferior): Aplicado no próximo ciclo de cobrança</li>
+                        </ul>
+                        <p><strong>Política de cancelamento:</strong></p>
+                        <ul>
+                            <li>Você pode cancelar a qualquer momento</li>
+                            <li>O acesso ao plano atual continua até o final do período pago</li>
+                            <li>Não há reembolsos para períodos parciais</li>
+                            <li>Após o cancelamento, sua conta será convertida para o Plano Gratuito</li>
+                        </ul>
+                        <p>Se precisar de ajuda, entre em contato com nosso suporte pelo e-mail assinaturas@financaspro.com.br.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Quais formas de pagamento são aceitas?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>O FinançasPro aceita diversas formas de pagamento para sua conveniência:</p>
+                        <ul>
+                            <li><strong>Cartões de crédito:</strong> Visa, Mastercard, American Express, Elo</li>
+                            <li><strong>Cartões de débito:</strong> Visa Electron, Maestro</li>
+                            <li><strong>PIX:</strong> Pagamento instantâneo (apenas para planos anuais)</li>
+                            <li><strong>Boleto bancário:</strong> Com vencimento em 3 dias úteis (apenas para planos anuais)</li>
+                            <li><strong>PayPal:</strong> Para pagamentos internacionais</li>
+                        </ul>
+                        <p>Para planos mensais, aceitamos apenas pagamentos recorrentes via cartão de crédito ou débito automático. Para planos anuais, todas as formas de pagamento estão disponíveis.</p>
+                        <p>Todas as transações são processadas em ambiente seguro com criptografia SSL. O FinançasPro não armazena dados completos de cartões de crédito.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="faq-contact">
+            <h3 class="faq-contact-title">Não encontrou o que procurava?</h3>
+            <p class="faq-contact-text">Nossa equipe de suporte está pronta para ajudar com qualquer dúvida adicional que você possa ter.</p>
+            <a href="contact.html" class="btn btn-primary">Entre em Contato</a>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Funcionalidade de acordeão para as perguntas
+            const questions = document.querySelectorAll('.faq-question');
+            
+            questions.forEach(question => {
+                question.addEventListener('click', function() {
+                    const answer = this.nextElementSibling;
+                    const isActive = this.classList.contains('active');
+                    
+                    // Fechar todas as respostas abertas
+                    document.querySelectorAll('.faq-question').forEach(q => {
+                        q.classList.remove('active');
+                        q.nextElementSibling.classList.remove('active');
+                    });
+                    
+                    // Se não estava ativo, abrir esta resposta
+                    if (!isActive) {
+                        this.classList.add('active');
+                        answer.classList.add('active');
+                    }
+                });
+            });
+            
+            // Funcionalidade de filtro por categoria
+            const categories = document.querySelectorAll('.faq-category');
+            const sections = document.querySelectorAll('.faq-section');
+            
+            categories.forEach(category => {
+                category.addEventListener('click', function() {
+                    const selectedCategory = this.getAttribute('data-category');
+                    
+                    // Atualizar classes ativas nas categorias
+                    categories.forEach(c => c.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Filtrar seções
+                    if (selectedCategory === 'all') {
+                        sections.forEach(section => section.style.display = 'block');
+                    } else {
+                        sections.forEach(section => {
+                            if (section.getAttribute('data-category') === selectedCategory) {
+                                section.style.display = 'block';
+                            } else {
+                                section.style.display = 'none';
+                            }
+                        });
+                    }
+                });
+            });
+            
+            // Funcionalidade de busca
+            const searchInput = document.getElementById('faqSearch');
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                
+                if (searchTerm.length > 2) {
+                    // Resetar filtro de categorias
+                    categories.forEach(c => c.classList.remove('active'));
+                    document.querySelector('[data-category="all"]').classList.add('active');
+                    sections.forEach(section => section.style.display = 'block');
+                    
+                    // Filtrar perguntas
+                    faqItems.forEach(item => {
+                        const question = item.querySelector('.faq-question').textContent.toLowerCase();
+                        const answer = item.querySelector('.faq-answer').textContent.toLowerCase();
+                        
+                        if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                } else if (searchTerm.length === 0) {
+                    // Restaurar visualização normal
+                    faqItems.forEach(item => item.style.display = 'block');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
